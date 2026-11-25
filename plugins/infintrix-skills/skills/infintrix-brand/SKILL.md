@@ -1,51 +1,67 @@
 ---
 name: infintrix-brand
-description: Infintrix Technologies brand guidelines. Use whenever asked to design, mock up or write anything for Infintrix Technologies (infintrixtech.com), including Claude Design work, slides, landing pages, UI screens, social posts, proposals and marketing copy. Gives the logo geometry, colors, typography, voice and UI rules to follow.
+description: Infintrix Technologies brand guidelines. Use whenever asked to design, mock up or write anything for Infintrix Technologies (infintrixtech.com), including Claude Design work, slides, landing pages, UI screens, social posts, proposals and marketing copy. Gives the logo geometry, colors, typography, graphic device, voice and UI rules to follow.
 ---
 
-# Infintrix Technologies brand
+# Infintrix Technologies brand (v1.1)
 
-Apply these rules to every Infintrix design. The user's explicit instructions override this file. Visual reference: `reference/brand-kit.html`. Master logo with embedded wordmark: `reference/logo-master.svg` (also at http://infintrixtech.com/logo.svg).
+Apply these rules to every Infintrix design. The user's explicit instructions override this file. Visual reference: `reference/brand-kit.html`. Master logo with embedded wordmark: `reference/logo-master.svg` (also http://infintrixtech.com/logo.svg).
+
+## Brand idea
+"Open, build, close." The mark is an opening bracket, a slash and a closing bracket: a closing tag (finished code), a connection (the slash joins two parts) and an infinity ribbon (we keep supporting what we ship). Pillars: Engineered (exact angles, strict grid), Connected (slash, gradient), Dependable (white space, two steady blues).
 
 ## Logo
-Two code brackets joined by a bold diagonal slash, which also reads as an infinity ribbon. Never redraw freehand; use this SVG (viewBox 0 0 100 48):
+Never redraw freehand. Mark SVG on a 100 x 48 grid:
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 48"><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="#3C80C2"/><polygon points="61,0 80,0 39,48 20,48" fill="#164A91"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="#3C80C2"/></svg>
 ```
 
-- Full logo = mark left, wordmark right. "infintrix" is lowercase Poppins Medium with a left-to-right gradient #1544A8 to #3D82C6; "Technologies" sits below it in Poppins Medium, #0B0F14, at about 42% of the size. Easiest is to embed `reference/logo-master.svg`.
-- Reversed (on Deep Navy or photos): side brackets #5C9AD6, diagonal white, "infintrix" white to #8FBDEB gradient, "Technologies" white.
-- On blue use single-color white; one-color print uses Ink #0B0F14.
-- Clear space x = 1/4 of mark height on every side. Minimum: mark 32 px / 10 mm, full logo 120 px wide.
-- Never stretch, rotate, recolor, add effects, or put the full-color mark on blue.
+- Construction: all parts have stroke width 19 units; every diagonal is 50 degrees; the slash leans forward.
+- Full logo: mark + lowercase "infintrix" in Poppins Medium with a 90 degree gradient #1544A8 to #3D82C6, "Technologies" below in Poppins Medium #0B0F14 at about 42% of the size. Prefer embedding `reference/logo-master.svg`.
+- Reversed (Deep Navy, dark UI, photos): brackets #5C9AD6, slash white, "infintrix" white to #8FBDEB gradient, "Technologies" white.
+- On Blue: single-color white. One-color print: Ink #0B0F14.
+- Clear space: x = one stroke width (19 of 48 units, about 40% of mark height) on every side.
+- Minimum size: full logo 120 px / 35 mm wide; mark 24 px / 8 mm. Below 120 px use the mark alone.
+- Never stretch, recolor, mirror (the slash must lean forward), add effects, or use full color on Blue.
 
 ## Color
 | Token | Hex | Use |
 |---|---|---|
-| Infintrix Blue | #164A91 | Primary: headlines, primary buttons, links |
-| Sky Blue | #3C80C2 | Secondary: illustration, charts, large type, icons. Not small text (4.2:1 on white) |
-| Ink | #0B0F14 | Body text, one-color print |
-| Deep Navy | #0B1F3F | Dark sections, dark mode background |
-| Light Sky | #6FA6DB | Accent and text on Deep Navy |
-| Mist | #EAF2FA | Cards, table headers, light surfaces |
-| Status | success #34C77B, warning #FFB84D, critical #FF6B66, info #6FA6DB | System feedback only, pair with icon or label |
+| Infintrix Blue (blue-700) | #164A91 | Headlines, primary buttons, links |
+| Sky Blue (blue-500) | #3C80C2 | Brackets, charts, icons, type 24 px+. Not small text (4.2:1 on white) |
+| Ink (neutral-900) | #0B0F14 | Body text, one-color print |
+| Deep Navy (blue-900) | #0B1F3F | Dark sections, dark mode |
+| Mist (blue-50) | #EEF4FB | Cards, table headers, light surfaces |
+| Signature gradient | #1544A8 to #3D82C6, 90 degrees | Wordmark, one hero headline, thin rules, one chart series. Never a full background or behind body text |
 
-Mostly white and Mist, with Navy bands and Blue for the primary action. Approved text pairs: Blue/white 8.8:1, Ink/white, white/Blue, Light Sky/Navy 6.6:1.
+Blue ramp: 50 #EEF4FB, 100 #D9E7F6, 200 #B5CFEC, 300 #8FBDEB, 400 #5C9AD6, 500 #3C80C2, 600 #2A66AC, 700 #164A91, 800 #102F63, 900 #0B1F3F. Text on 50-300 uses Ink or 700; on 600-900 uses white.
+Neutrals: 0 #FFFFFF, 50 #F6F8FB, 100 #EDF1F6, 200 #DDE3EC, 300 #C3CCD9, 500 #7A869A, 600 #586174, 900 #0B0F14.
+Balance: about 56% white/Mist, 20% Navy, 12% Blue, 7% Sky, 5% Ink.
+Status (system feedback only, never marketing, always with icon or label): success #34C77B, warning #FFB84D, critical #FF6B66, info #6FA6DB.
+Approved text pairs: Blue on white 8.8:1, Ink on white 19.3:1, white on Blue 8.8:1, blue-300 on Navy 8.3:1.
 
 ## Typography
-- Headlines: Poppins 500/600/700, letter-spacing about -0.02em.
-- Body/UI: Inter 400/500/600.
-- Code, IDs, figures, labels: JetBrains Mono.
-- Scale: Display 64/68, H1 40/46, H2 28/34, H3 20/26, Body 16/26, Small 14/20, Label 12 mono uppercase.
+- Headlines: Poppins (the wordmark's typeface) 500/600, never 700. Sentence case, never all caps. Tracking: Display 72/76 -3.5%, H1 44/50 -2.5%, H2 30/36 -2%, H3 20/28.
+- Body/UI: Inter 400/500/600, Body 16/26, Small 14/20.
+- Code, IDs, figures and eyebrows: JetBrains Mono. Eyebrows are written as paths, e.g. `/case-studies/manufacturing`.
 
-## Voice (draft, refine with the team)
-Plain, accountable, practical. Say what we build and what it does, give dates and numbers, lead with the client outcome. No buzzwords, no "Oops", no emoji.
-- Tagline (draft): "Code that connects everything."
-- Boilerplate (draft): "Infintrix Technologies designs, builds and supports business software, from custom applications to integrations, so teams can work from one connected system."
+## Graphic device: the 50 degree slash
+Everything decorative comes from the mark. Use one device per layout, always at 50 degrees, always leaning forward like "/".
+- Slash cut: a Blue band (optionally a thinner Sky band beside it) cutting across a Navy cover, hero or slide title.
+- Bracket frame: the two bracket shapes in Sky Blue framing one key figure per page.
+- Slash rule: a short Blue slash between two thin blue-200 lines as a section divider.
+Icons: 24 px grid, 2 px stroke, square caps, mitred corners, diagonals at 50 degrees where possible; Infintrix Blue on light, blue-300 on dark.
+
+## Voice
+Talk like the senior engineer in the room: Plain, Accountable (dates, owners, numbers), Practical (client outcome first).
+- Use: build, connect, ship, support, on time, one system, named team.
+- Avoid: synergy, revolutionary, cutting-edge, seamless, leverage, world-class, "Oops", exclamation marks, emoji.
+- Tagline options (team to pick one): "Software with no loose ends." / "Code that connects everything." / "Built to keep running."
+- Boilerplate: "Infintrix Technologies designs, builds and supports business software, from custom applications to integrations, so growing teams can run on one connected system and talk to the engineers who built it."
 
 ## Interface
-Default to light: white, Ink text, Infintrix Blue primary button. Dark variant on Deep Navy with a lighter blue button (#4B8FD6 with dark text). Radius 8 px controls, 12 px panels. Mono for IDs and numbers.
+Light by default: white, Ink text, one Infintrix Blue primary action per screen. Dark variant on Deep Navy with a #5C9AD6 primary button and dark text. Radius 8 px controls, 12 px panels. Focus ring Sky Blue. Mono for IDs and numbers, tabular figures in tables.
 
 ## Checks before delivering
-Logo from the SVG above, clear space respected, correct reversed version on dark, Sky Blue not used for small text, fonts as listed, copy plain and specific.
+Logo from the SVG above and never mirrored, clear space of one stroke width, reversed version on dark, Sky Blue never for small text, gradient used at most once per view, one slash device per layout at 50 degrees, Poppins weights 500-600 only, copy plain and specific.
