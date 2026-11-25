@@ -5,7 +5,7 @@ Shared Claude skills for the Infintrix Technologies team.
 ## Install (Claude Code)
 
 ```
-/plugin marketplace add <github-org>/infintrix-skills
+/plugin marketplace add Infintrix-Technologies/infintrix-skills
 /plugin install infintrix-skills@infintrix-skills
 ```
 
