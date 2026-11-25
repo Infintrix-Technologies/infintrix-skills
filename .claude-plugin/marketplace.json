@@ -1,0 +1,8 @@
+{
+  "name": "infintrix-skills",
+  "owner": { "name": "Infintrix Technologies" },
+  "metadata": { "description": "Shared Claude skills for the Infintrix Technologies team" },
+  "plugins": [
+    { "name": "infintrix-skills", "source": "./plugins/infintrix-skills", "description": "Infintrix Technologies team skills: brand guidelines and more" }
+  ]
+}

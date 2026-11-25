@@ -1,0 +1,435 @@
+<title>Infintrix Technologies Brand Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* Layout: documentation-style brand manual on white. Specimen panels switch between white and Deep Navy to show the logo on both grounds. */
+:root{
+  --blue:#164A91; --sky:#3C80C2; --ink:#0B0F14; --navy:#0B1F3F; --mist:#EAF2FA;
+  --bg:#FFFFFF; --fg:#0B0F14; --muted:#586174; --line:#DDE3EC; --surface:#F6F8FB; --surface2:#EAF0F7;
+  --link:#164A91;
+  --display:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A1220; --fg:#F2F6FB; --muted:#9AA7BC; --line:#22304A; --surface:#101A2D; --surface2:#17233B; --link:#7DB3EA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1220; --fg:#F2F6FB; --muted:#9AA7BC; --line:#22304A; --surface:#101A2D; --surface2:#17233B; --link:#7DB3EA; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-0.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:58px}
+.brandline{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;white-space:nowrap}
+.brandline svg{width:40px;height:19.2px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover{color:var(--fg);background:var(--surface2)}
+
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:72px}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:700}
+.hero h1 em{font-style:normal;color:#6FA6DB}
+.hero p{color:#B3C3DB;max-width:46ch;margin-top:20px;font-size:18px}
+.pill{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid #2A4268;border-radius:99px;color:#C8D6EA}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(100%,420px);height:auto}
+
+section{padding-block:72px;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(26px,3.8vw,38px)}
+.sec-head p{color:var(--muted);max-width:62ch;margin-top:12px}
+.sec-head .label{padding-top:8px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;min-height:240px;padding:28px}
+.p-white{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.p-navy{background:var(--navy);color:#fff}
+.p-blue{background:var(--blue);color:#fff}
+.p-mist{background:var(--mist);color:var(--ink)}
+.p-ink{background:var(--ink);color:#fff}
+.caption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:10px;font-size:14px}
+.caption span:last-child{color:var(--muted);text-align:right}
+.btn{font:500 13px var(--body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{background:var(--surface2)}
+
+/* lockup built from the mark + live type (Poppins) */
+.lk{--h:64px;display:inline-flex;align-items:center;gap:calc(var(--h)*.42)}
+.lk svg{height:var(--h);width:auto;flex:none}
+.lk .w{display:flex;flex-direction:column;line-height:1}
+.lk .n{font-family:var(--display);font-weight:600;font-size:calc(var(--h)*.82);letter-spacing:-.025em;color:var(--blue)}
+.lk .n b{font-weight:600;color:var(--sky)}
+.lk .t{font-family:var(--display);font-weight:500;font-size:calc(var(--h)*.31);margin-top:calc(var(--h)*.04);color:var(--ink);letter-spacing:.005em}
+.lk.rev .n{color:#fff}.lk.rev .n b{color:#6FA6DB}.lk.rev .t{color:#fff}
+.lk.stack{flex-direction:column;gap:calc(var(--h)*.3)}
+.lk.stack .w{align-items:center}
+.lg{width:min(100%,460px);height:auto;display:block}
+
+.clear{position:relative;padding:calc(130px/4 + 6px);border:1.5px dashed #6FA6DB;display:inline-block}
+.clear svg{display:block;width:260px;height:auto}
+.clear i{position:absolute;font:500 11px var(--mono);color:#8FBDEB;font-style:normal}
+.clear .xt{top:8px;left:50%;transform:translateX(-50%)}
+.clear .xl{left:12px;top:50%;transform:translateY(-50%)}
+.sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;justify-content:center}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:8px;font:12px var(--mono);color:var(--muted)}
+
+.dont{position:relative}
+.dont .panel{min-height:170px}
+.dont .x{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#D93B3B;color:#fff;font:700 13px/22px var(--mono);text-align:center}
+.dont svg{width:110px;height:auto}
+
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.sw .chip{height:132px;padding:14px;display:flex;align-items:flex-end;justify-content:space-between;font-family:var(--display);font-weight:600;font-size:19px}
+.sw .chip small{font:500 11px var(--mono);opacity:.8}
+.sw dl{margin:0;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font:12.5px var(--mono)}
+.sw dt{color:var(--muted)}.sw dd{margin:0}
+.sw button.hex{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.sw button.hex:focus-visible{outline:2px solid var(--sky)}
+.sw .use{padding:0 14px 14px;color:var(--muted);font-size:13.5px}
+.bar{height:56px;border-radius:12px;overflow:hidden;display:flex;margin-top:16px}
+.bar div{display:flex;align-items:center;padding-left:12px;font:500 12px var(--mono)}
+.sem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.sem div{border-radius:10px;padding:14px;font:500 13px var(--mono);color:#0B0D10}
+.sem div span{display:block;font-weight:400;opacity:.75;margin-top:2px}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.pairs div{border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--display);font-weight:600;border:1px solid var(--line)}
+.pairs small{font:11px var(--mono);opacity:.85;white-space:nowrap}
+.note{color:var(--muted);margin-top:10px;font-size:14px}
+
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.spec .big{font-size:96px;line-height:1;font-weight:600}
+.spec .abc{font-size:19px;color:var(--muted);word-break:break-all;line-height:1.4}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font:12px var(--mono);padding:4px 9px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.scale{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.scale .row{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;padding:16px 24px;border-top:1px solid var(--line)}
+.scale .row:first-child{border-top:0}
+.scale .row .label{text-transform:none;letter-spacing:0}
+.scale .row > :last-child{min-width:0;overflow-wrap:anywhere}
+
+.voice{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.voice h3{font-size:21px}.voice p{color:var(--muted);font-size:15px}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.say > div{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--surface)}
+.say .yes .label{color:var(--link)}.say .no .label{color:#D93B3B}
+.say blockquote{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.3;font-weight:500}
+.say .no blockquote{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(217,59,59,.5)}
+
+.ui{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.ui.dk{background:var(--navy);color:#fff;border-color:var(--navy)}
+.row-ui{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.b{font:600 14px var(--body);border-radius:8px;padding:10px 18px;border:1px solid transparent;cursor:pointer}
+.b.pri{background:var(--blue);color:#fff}
+.b.sec{background:transparent;color:var(--blue);border-color:#B8C8DE}
+.b.ter{background:var(--mist);color:var(--blue)}
+.dk .b.pri{background:#4B8FD6;color:#06172E}
+.dk .b.sec{color:#fff;border-color:#35507A}
+.dk .b.ter{background:#16305A;color:#fff}
+.st{font:500 12px var(--mono);padding:4px 9px;border-radius:99px;display:inline-flex;gap:6px;align-items:center}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.mini-wrap{overflow-x:auto}
+.mini{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px;min-width:440px;background:#fff}
+.mini .tr{display:grid;grid-template-columns:1.2fr 1fr .8fr .9fr;gap:12px;padding:11px 16px;border-top:1px solid var(--line);align-items:center;color:var(--ink)}
+.mini .tr:first-child{border-top:0;background:var(--mist);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#46557A}
+.mini .tr span:nth-child(3){font-family:var(--mono);text-align:right}
+
+.card{width:min(100%,340px);aspect-ratio:1.75;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px rgba(8,20,45,.28)}
+.card.front{background:#fff;color:var(--ink);justify-content:center;align-items:center}
+.card.back{background:var(--navy);color:#fff}
+.card .nm{font:600 17px var(--display)}
+.card small{display:block;font:11px/1.5 var(--mono);opacity:.8}
+.tab{display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);padding:9px 16px;border-radius:10px 10px 0 0;font:13px var(--body);width:max-content;max-width:100%}
+.tab svg{width:24px;height:11.5px;flex:none}
+.avatar{width:110px;height:110px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.avatar svg{width:70%;height:auto}
+.fav{width:40px;height:40px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center}
+.fav svg{width:28px;height:auto}
+footer{padding-block:40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:48px}
+  .hero-art{justify-content:flex-start}.hero-art svg{width:min(100%,300px)}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pairs,.sem{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:52px}
+}
+@media(max-width:560px){
+  .g2,.g3,.g4,.say{grid-template-columns:1fr}
+  .scale .row{grid-template-columns:1fr;gap:4px}
+  .spec .big{font-size:64px}
+  .lk{--h:44px}.lk.big{--h:52px}
+  .brandline span{display:none}
+  .clear svg{width:180px}
+}
+@media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background .15s}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 48">
+      <polygon fill="var(--c1,#3C80C2)" points="61,0 80,0 100,24 80,48 61,48 81,24"/>
+      <polygon fill="var(--c2,#164A91)" points="61,0 80,0 39,48 20,48"/>
+      <polygon fill="var(--c1,#3C80C2)" points="20,0 39,0 19,24 39,48 20,48 0,24"/>
+    </symbol>
+    <linearGradient id="gF" gradientUnits="userSpaceOnUse" x1="107" y1="0" x2="241" y2="0"><stop offset="0" stop-color="#1544A8"/><stop offset="1" stop-color="#3D82C6"/></linearGradient>
+    <linearGradient id="gR" gradientUnits="userSpaceOnUse" x1="107" y1="0" x2="241" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FBDEB"/></linearGradient>
+    <symbol id="lockup" viewBox="0 0 243 48">
+      <g><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="#3C80C2"/><polygon points="61,0 80,0 39,48 20,48" fill="#164A91"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="#3C80C2"/></g>
+      <g font-family="Poppins,'Segoe UI',Arial,sans-serif" font-weight="500"><text x="107" y="26" font-size="33" fill="url(#gF)" textLength="134" lengthAdjust="spacingAndGlyphs">infintrix</text><text x="109" y="44" font-size="14" fill="#0B0F14" textLength="96" lengthAdjust="spacingAndGlyphs">Technologies</text></g>
+    </symbol>
+    <symbol id="lockup-rev" viewBox="0 0 243 48">
+      <g><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="#5C9AD6"/><polygon points="61,0 80,0 39,48 20,48" fill="#FFFFFF"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="#5C9AD6"/></g>
+      <g font-family="Poppins,'Segoe UI',Arial,sans-serif" font-weight="500"><text x="107" y="26" font-size="33" fill="url(#gR)" textLength="134" lengthAdjust="spacingAndGlyphs">infintrix</text><text x="109" y="44" font-size="14" fill="#FFFFFF" textLength="96" lengthAdjust="spacingAndGlyphs">Technologies</text></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandline"><svg aria-hidden="true"><use href="#mark"/></svg><span>Infintrix Technologies</span></div>
+    <nav aria-label="Sections"><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#ui">Interface</a><a href="#apps">Applications</a></nav>
+  </div>
+</header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="label" style="color:#8FA6C7">Brand kit · v1.0</div>
+    <h1 style="margin-top:16px">Code that connects <em>everything</em>.</h1>
+    <p>Infintrix Technologies builds software that keeps working as the business grows. This kit sets out how the brand looks and sounds across product, sales and support.</p>
+    <div class="meta"><span class="pill">Infintrix Blue</span><span class="pill">Sky Blue</span><span class="pill">Ink</span><span class="pill">Poppins + Inter</span></div>
+  </div>
+  <div class="hero-art"><svg viewBox="0 0 100 48" role="img" aria-label="Infintrix mark" style="--c1:#5C9AD6;--c2:#FFFFFF"><use href="#mark"/></svg></div>
+</div></div>
+
+<main>
+<section id="logo"><div class="wrap">
+  <div class="sec-head"><div class="label">Logo</div><div><h2>Two brackets, one slash, no limits.</h2>
+    <p>The mark joins an opening and a closing code bracket with a bold diagonal, the way a slash closes a tag. The same ribbon reads as an infinity loop, which is where the name comes from. In the wordmark, <strong>infin</strong> is set in deep blue and <strong>trix</strong> in sky blue.</p></div></div>
+
+  <div class="grid g2">
+    <div><div class="panel p-white"><svg class="lg" viewBox="0 0 243 48" role="img" aria-label="Infintrix Technologies logo"><use href="#lockup"/></svg></div>
+      <div class="caption"><strong>Primary logo</strong><span>Use on white or very light grounds</span></div></div>
+    <div><div class="panel p-navy"><svg class="lg" viewBox="0 0 243 48" role="img" aria-label="Infintrix Technologies reversed logo"><use href="#lockup-rev"/></svg></div></div>
+      <div class="caption"><strong>Reversed logo</strong><span>For Deep Navy, photos and dark UI</span></div></div>
+  </div>
+
+  <div class="grid g4" style="margin-top:16px">
+    <div><div class="panel p-white" style="min-height:170px"><svg viewBox="0 0 100 48" style="width:120px;height:auto"><use href="#mark"/></svg></div><div class="caption"><strong>On white</strong><span>Full color</span></div></div>
+    <div><div class="panel p-navy" style="min-height:170px"><svg viewBox="0 0 100 48" style="width:120px;height:auto;--c1:#5C9AD6;--c2:#FFFFFF"><use href="#mark"/></svg></div><div class="caption"><strong>On navy</strong><span>Reversed</span></div></div>
+    <div><div class="panel p-blue" style="min-height:170px"><svg viewBox="0 0 100 48" style="width:120px;height:auto;--c1:#fff;--c2:#fff"><use href="#mark"/></svg></div><div class="caption"><strong>On blue</strong><span>Single color white</span></div></div>
+    <div><div class="panel p-mist" style="min-height:170px"><svg viewBox="0 0 100 48" style="width:120px;height:auto;--c1:#0B0F14;--c2:#0B0F14"><use href="#mark"/></svg></div><div class="caption"><strong>Print, one color</strong><span>Ink, for fax, stamps, engraving</span></div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:40px">
+    <div><div class="panel p-navy" style="min-height:300px"><div class="clear"><i class="xt">x</i><i class="xl">x</i><svg viewBox="0 0 100 48" style="--c1:#5C9AD6;--c2:#fff"><use href="#mark"/></svg></div></div>
+      <div class="caption"><strong>Clear space</strong><span>x = ¼ of the mark height, on every side</span></div></div>
+    <div><div class="panel p-white" style="min-height:300px"><div class="sizes">
+        <div><svg viewBox="0 0 100 48" style="width:120px;height:auto"><use href="#mark"/></svg>120 px</div>
+        <div><svg viewBox="0 0 100 48" style="width:60px;height:auto"><use href="#mark"/></svg>60 px</div>
+        <div><svg viewBox="0 0 100 48" style="width:32px;height:auto"><use href="#mark"/></svg>32 px · min</div>
+      </div></div>
+      <div class="caption"><strong>Minimum size</strong><span>Mark: 32 px wide on screen, 10 mm in print. Full logo: 120 px wide. Below that, use the mark alone.</span></div></div>
+  </div>
+
+  <h3 style="font-size:24px;margin:48px 0 16px">Please don’t</h3>
+  <div class="grid g4">
+    <div class="dont"><div class="panel p-white"><svg viewBox="0 0 100 48" style="transform:scaleY(1.7)"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Stretch or squash the mark</span></div></div>
+    <div class="dont"><div class="panel p-white"><svg viewBox="0 0 100 48" style="--c1:#E8590C;--c2:#7B2CBF"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Change the brand colors</span></div></div>
+    <div class="dont"><div class="panel p-white"><svg viewBox="0 0 100 48" style="transform:rotate(-35deg)"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Rotate it</span></div></div>
+    <div class="dont"><div class="panel p-blue"><svg viewBox="0 0 100 48"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Put the full-color mark on blue</span></div></div>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button class="btn" data-copy-svg="full">Copy mark SVG (full color)</button>
+    <button class="btn" data-copy-svg="rev">Copy mark SVG (reversed)</button>
+    <span id="svgmsg" class="label" role="status"></span>
+  </div>
+  <p class="note">Master file with the embedded wordmark: <span class="mono">infintrixtech.com/logo.svg</span>. The logos above are redrawn from it; the wordmark uses Poppins Medium.</p>
+</div></section>
+
+<section id="color"><div class="wrap">
+  <div class="sec-head"><div class="label">Color</div><div><h2>Two blues and a lot of white.</h2>
+    <p>Infintrix Blue carries trust and weight. Sky Blue adds lift and marks the second half of the name. Ink handles text. Keep layouts mostly white or Mist, and use Deep Navy for dark sections. Click any value to copy it.</p></div></div>
+
+  <div class="grid g3">
+    <div class="sw"><div class="chip" style="background:#164A91;color:#fff">Infintrix Blue<small>Primary</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#164A91">#164A91</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="22 74 145">22 74 145</button></dd><dt>HSL</dt><dd><button class="hex" data-copy="hsl(212 74% 32%)">215 72% 33%</button></dd></dl>
+      <p class="use">Headlines, primary buttons, links, “infin” in the wordmark.</p></div>
+    <div class="sw"><div class="chip" style="background:#3C80C2;color:#fff">Sky Blue<small>Secondary</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#3C80C2">#3C80C2</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="60 128 194">60 128 194</button></dd><dt>HSL</dt><dd><button class="hex" data-copy="hsl(210 53% 50%)">209 52% 51%</button></dd></dl>
+      <p class="use">Illustration, charts, large display type, “trix”. Not for small body text.</p></div>
+    <div class="sw"><div class="chip" style="background:#0B0F14;color:#fff">Ink<small>Text</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#0B0F14">#0B0F14</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="11 15 20">11 15 20</button></dd><dt>HSL</dt><dd><button class="hex" data-copy="hsl(212 29% 6%)">225 17% 8%</button></dd></dl>
+      <p class="use">Body text, “Technologies” in the wordmark, one-color print.</p></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="sw"><div class="chip" style="background:#0B1F3F;color:#fff">Deep Navy<small>Dark ground</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#0B1F3F">#0B1F3F</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="11 31 63">11 31 63</button></dd></dl>
+      <p class="use">Hero bands, dark mode, footers.</p></div>
+    <div class="sw"><div class="chip" style="background:#6FA6DB;color:#0B1F3F">Light Sky<small>On dark</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#6FA6DB">#6FA6DB</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="111 166 219">111 166 219</button></dd></dl>
+      <p class="use">Accent and “trix” on Deep Navy; text-safe on dark.</p></div>
+    <div class="sw"><div class="chip" style="background:#EAF2FA;color:#164A91;border-bottom:1px solid var(--line)">Mist<small>Light surface</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#EAF2FA">#EAF2FA</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="234 242 250">234 242 250</button></dd></dl>
+      <p class="use">Cards, table headers, section backgrounds.</p></div>
+  </div>
+
+  <div class="bar" aria-label="Color proportion"><div style="flex:55;background:#FFFFFF;color:#0B0F14;border:1px solid var(--line)">55% White / Mist</div><div style="flex:20;background:#0B1F3F;color:#fff">20% Navy</div><div style="flex:15;background:#164A91;color:#fff">15% Blue</div><div style="flex:7;background:#3C80C2;color:#fff;padding-left:6px">7%</div><div style="flex:3;background:#0B0F14;color:#fff;padding-left:4px"></div></div>
+  <p class="note">Suggested balance for marketing pages. Product screens lean on white, Mist and Ink, with Infintrix Blue for the primary action.</p>
+
+  <h3 style="font-size:22px;margin:40px 0 14px">Status colors</h3>
+  <div class="sem">
+    <div style="background:#34C77B">Success<span>#34C77B</span></div>
+    <div style="background:#FFB84D">Warning<span>#FFB84D</span></div>
+    <div style="background:#FF6B66">Critical<span>#FF6B66</span></div>
+    <div style="background:#6FA6DB">Info<span>#6FA6DB</span></div>
+  </div>
+  <p class="note">For system feedback only. Pair with an icon or label so color is never the only signal.</p>
+
+  <h3 style="font-size:22px;margin:40px 0 14px">Approved pairings</h3>
+  <div class="pairs">
+    <div style="background:#fff;color:#164A91">Blue on white<small>8.8 : 1</small></div>
+    <div style="background:#fff;color:#0B0F14">Ink on white<small>19.3 : 1</small></div>
+    <div style="background:#164A91;color:#fff">White on Blue<small>8.8 : 1</small></div>
+    <div style="background:#0B1F3F;color:#6FA6DB">Light Sky on Navy<small>6.6 : 1</small></div>
+  </div>
+  <p class="note">Sky Blue on white is about 4.1 : 1. Use it for large type (24 px and up), icons and graphics, and use Infintrix Blue for anything smaller.</p>
+</div></section>
+
+<section id="type"><div class="wrap">
+  <div class="sec-head"><div class="label">Typography</div><div><h2>Round letters, practical text.</h2>
+    <p>The wordmark uses a geometric sans with round bowls, so Poppins leads on headlines and keeps the look consistent with the logo. Inter handles long reading and dense interfaces. JetBrains Mono is for code, IDs and figures. All three are free on Google Fonts.</p></div></div>
+  <div class="grid g3">
+    <div class="spec"><div class="label">Display</div><div class="big" style="font-family:var(--display)">Aa</div>
+      <strong style="font-family:var(--display);font-size:22px">Poppins</strong>
+      <div class="abc" style="font-family:var(--display);font-weight:500">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="tags"><span class="tag">Medium 500</span><span class="tag">Semibold 600</span><span class="tag">Bold 700</span></div></div>
+    <div class="spec"><div class="label">Text</div><div class="big" style="font-weight:500">Aa</div>
+      <strong style="font-size:22px">Inter</strong>
+      <div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="tags"><span class="tag">Regular 400</span><span class="tag">Medium 500</span><span class="tag">Semibold 600</span></div></div>
+    <div class="spec"><div class="label">Code and data</div><div class="big" style="font-family:var(--mono);font-weight:500">Aa</div>
+      <strong style="font-family:var(--mono);font-size:20px">JetBrains Mono</strong>
+      <div class="abc" style="font-family:var(--mono);font-size:16px">bench migrate · v15.2.0 · PR-1042 · 99.98%</div>
+      <div class="tags"><span class="tag">Regular 400</span><span class="tag">Medium 500</span></div></div>
+  </div>
+  <div class="scale">
+    <div class="row"><span class="label">Display · 64/68</span><span style="font:600 clamp(32px,6vw,64px)/1.05 var(--display);letter-spacing:-.03em;color:var(--blue)">Software that scales with you</span></div>
+    <div class="row"><span class="label">H1 · 40/46</span><span style="font:600 40px/1.15 var(--display);letter-spacing:-.02em">From idea to production</span></div>
+    <div class="row"><span class="label">H2 · 28/34</span><span style="font:600 28px/1.2 var(--display);letter-spacing:-.02em">Custom apps, integrations and support</span></div>
+    <div class="row"><span class="label">H3 · 20/26</span><span style="font:600 20px/1.3 var(--display)">What we deliver in the first 30 days</span></div>
+    <div class="row"><span class="label">Body · 16/26</span><span style="max-width:60ch">We design, build and maintain business software. You get a named team, a weekly demo and a plan that shows what ships next.</span></div>
+    <div class="row"><span class="label">Small · 14/20</span><span style="font-size:14px;color:var(--muted)">Updated 12 Nov 2026 · 6 min read</span></div>
+    <div class="row"><span class="label">Label · 12 mono</span><span class="label">Case study · Manufacturing</span></div>
+  </div>
+</div></section>
+
+<section id="voice"><div class="wrap">
+  <div class="sec-head"><div class="label">Voice</div><div><h2>Capable, direct, and easy to work with.</h2>
+    <p>Clients hand us systems their business depends on. We write like senior engineers explaining the plan to a smart colleague who is not technical. This section is a starting point to refine with the team.</p></div></div>
+  <div class="grid g3">
+    <div class="voice"><h3>Plain</h3><p>Say what we build and what it does. Skip buzzwords. If a sentence needs a glossary, rewrite it.</p></div>
+    <div class="voice"><h3>Accountable</h3><p>Give dates, owners and numbers. Say what is done, what is next and what is at risk.</p></div>
+    <div class="voice"><h3>Practical</h3><p>Lead with the outcome for the client, then the method. Respect their time.</p></div>
+  </div>
+  <div class="say">
+    <div class="yes"><div class="label">We say</div><blockquote>Your orders sync to accounting in under a minute.</blockquote></div>
+    <div class="no"><div class="label">We don’t say</div><blockquote>Leverage next-gen synergies to transform your stack.</blockquote></div>
+    <div class="yes"><div class="label">We say</div><blockquote>The import failed on row 212. Fix the date format and run it again.</blockquote></div>
+    <div class="no"><div class="label">We don’t say</div><blockquote>Oops, something went wrong!</blockquote></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="voice"><div class="label">Tagline (draft)</div><h3 style="font-size:28px">Code that connects everything.</h3></div>
+    <div class="voice"><div class="label">Boilerplate (draft)</div><p style="color:var(--fg)">Infintrix Technologies designs, builds and supports business software, from custom applications to integrations, so teams can work from one connected system.</p></div>
+  </div>
+</div></section>
+
+<section id="ui"><div class="wrap">
+  <div class="sec-head"><div class="label">Interface</div><div><h2>Clean, light and confident.</h2>
+    <p>Product screens default to white with Ink text. Infintrix Blue marks the primary action and the selected state. Corners are 8 px on controls and 12 px on panels, which softens the sharp angles of the mark.</p></div></div>
+  <div class="grid g2">
+    <div class="ui"><div class="label">Buttons · light</div>
+      <div class="row-ui"><button class="b pri">Request a demo</button><button class="b sec">View case studies</button><button class="b ter">Cancel</button></div>
+      <div class="label">Status</div>
+      <div class="row-ui"><span class="st" style="background:#DCF5E8;color:#0E6B3F">Live</span><span class="st" style="background:#FFEBC9;color:#8A5300">In review</span><span class="st" style="background:#FFDAD8;color:#A3201B">Blocked</span><span class="st" style="background:#DAEBFF;color:#164A91">Planned</span></div></div>
+    <div class="ui dk"><div class="label" style="color:#8FA6C7">Buttons · dark</div>
+      <div class="row-ui"><button class="b pri">Request a demo</button><button class="b sec">View case studies</button><button class="b ter">Cancel</button></div>
+      <div class="label" style="color:#8FA6C7">Status</div>
+      <div class="row-ui"><span class="st" style="background:#10392A;color:#5BE0A0">Live</span><span class="st" style="background:#3B2C0F;color:#FFB84D">In review</span><span class="st" style="background:#3D1A1A;color:#FF8A85">Blocked</span><span class="st" style="background:#16305A;color:#8FBDEB">Planned</span></div></div>
+  </div>
+  <div class="ui" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <strong style="font-family:var(--display);font-size:18px">Active projects</strong><button class="b pri">New project</button></div>
+    <div class="mini-wrap"><div class="mini">
+      <div class="tr"><span>Client</span><span>Project</span><span>Hours</span><span>Status</span></div>
+      <div class="tr"><span>Northwind Supply</span><span class="mono">ERP-rollout</span><span>412</span><span><span class="st" style="background:#DCF5E8;color:#0E6B3F">Live</span></span></div>
+      <div class="tr"><span>Tamsin &amp; Cole</span><span class="mono">Portal-v2</span><span>138</span><span><span class="st" style="background:#FFEBC9;color:#8A5300">In review</span></span></div>
+      <div class="tr"><span>Ridgeline Freight</span><span class="mono">API-sync</span><span>64</span><span><span class="st" style="background:#DAEBFF;color:#164A91">Planned</span></span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <div class="sec-head"><div class="label">Applications</div><div><h2>The brand at work.</h2>
+    <p>Examples of correct use. Names and contact details are placeholders.</p></div></div>
+  <div class="grid g2">
+    <div class="panel p-mist" style="gap:20px;flex-wrap:wrap;min-height:300px">
+      <div class="card front"><svg viewBox="0 0 243 48" style="width:90%;height:auto" role="img" aria-label="Infintrix Technologies"><use href="#lockup"/></svg></div>
+      <div class="card back"><div><div class="nm">Jordan Ellis</div><small>Solutions Lead</small></div><small>jordan@example.com<br>infintrix.example</small></div>
+    </div>
+    <div class="panel p-navy" style="flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:300px;gap:24px">
+      <div style="width:100%"><div class="tab"><svg viewBox="0 0 100 48"><use href="#mark"/></svg>Projects · Infintrix</div><div style="height:2px;background:#fff;opacity:.15;width:100%"></div></div>
+      <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+        <div class="avatar"><svg viewBox="0 0 100 48" style="--c1:#5C9AD6;--c2:#fff"><use href="#mark"/></svg></div>
+        <div class="fav"><svg viewBox="0 0 100 48"><use href="#mark"/></svg></div>
+      </div>
+      <div class="label" style="color:#8FA6C7">Browser tab · social avatar · favicon</div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel p-white" style="flex-direction:column;align-items:stretch;gap:14px;justify-content:flex-start;min-height:200px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><svg viewBox="0 0 243 48" style="height:46px;width:auto" role="img" aria-label="Infintrix Technologies"><use href="#lockup"/></svg><span class="label">Proposal · P-2026-014</span></div>
+      <div style="height:1px;background:var(--line)"></div>
+      <div style="font-size:14px;color:#46557A">Documents use the primary logo top left on white, with at least x clear space around it.</div>
+    </div>
+    <div class="panel p-blue" style="flex-direction:column;align-items:flex-start;gap:14px;min-height:200px">
+      <svg viewBox="0 0 100 48" style="width:80px;height:auto;--c1:#fff;--c2:#fff"><use href="#mark"/></svg>
+      <div style="font:600 clamp(24px,3.2vw,32px)/1.1 var(--display);letter-spacing:-.02em">Code that connects everything.</div>
+      <div class="mono" style="font-size:12px;opacity:.85">infintrix.example</div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Infintrix Technologies brand kit · v1.0 · November 2026</span><span>Draft sections: voice, tagline, boilerplate</span></div></footer>
+
+<script>
+(function(){
+  function copy(text,done){
+    function fb(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done(true)}catch(e){done(false)}document.body.removeChild(t)}
+    try{navigator.clipboard.writeText(text).then(function(){done(true)},fb)}catch(e){fb()}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var o=b.textContent;
+    b.addEventListener('click',function(){copy(b.getAttribute('data-copy'),function(ok){b.textContent=ok?'Copied':'Press Ctrl+C';setTimeout(function(){b.textContent=o},1100)})});
+  });
+  function svg(c1,c2){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 48"><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="'+c1+'"/><polygon points="61,0 80,0 39,48 20,48" fill="'+c2+'"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="'+c1+'"/></svg>'}
+  var S={full:svg('#3C80C2','#164A91'),rev:svg('#5C9AD6','#FFFFFF')};
+  var m=document.getElementById('svgmsg');
+  document.querySelectorAll('[data-copy-svg]').forEach(function(b){
+    b.addEventListener('click',function(){copy(S[b.getAttribute('data-copy-svg')],function(ok){m.textContent=ok?'SVG code copied. Paste it into a .svg file.':'Copy failed. Select the code manually.';setTimeout(function(){m.textContent=''},2500)})});
+  });
+})();
+</script>
