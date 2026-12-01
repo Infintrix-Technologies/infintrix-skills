@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Render an on-brand 1200x630 cover image for an Infintrix blog post.
+
+Uses the infintrix-brand template (../../infintrix-brand/templates/blog-cover.html)
+and headless Google Chrome / Chromium. Fonts load from Google Fonts, so it needs
+network access.
+
+    python3 scripts/render_cover.py posts/<slug>.png \
+        --title "Hidden costs of ERPNext implementation" \
+        --subtitle "Eight cost lines most quotes leave out, and how to price each one." \
+        --eyebrow /erpnext-cost --figure 8 --figure-label "lines to price"
+
+Copy rules (from infintrix-brand): sentence case, no exclamation marks or emoji,
+title under about 60 characters, subtitle one sentence. --figure is optional: use one
+real number from the article (a count or a case-study result), never an invented one.
+"""
+import argparse
+import html
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE = os.path.join(HERE, "..", "..", "infintrix-brand", "templates", "blog-cover.html")
+CHROMES = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+]
+
+
+def find_chrome():
+    for c in CHROMES:
+        p = c if os.path.isabs(c) else shutil.which(c)
+        if p and os.path.exists(p):
+            return p
+    sys.exit("Google Chrome or Chromium not found. Install one, or render the template by hand.")
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("out", help="Output PNG path, e.g. posts/<slug>.png")
+    a.add_argument("--title", required=True)
+    a.add_argument("--subtitle", default="")
+    a.add_argument("--eyebrow", default="/blog", help="Mono path eyebrow, e.g. /erpnext-cost")
+    a.add_argument("--figure", default="", help="Optional key figure shown on the slash band, e.g. 8 or 10 → 3")
+    a.add_argument("--figure-label", default="")
+    args = a.parse_args()
+
+    n = len(args.title)
+    size, lh = (60, 68) if n <= 42 else (52, 60) if n <= 60 else (44, 52)
+    vals = {
+        "title": args.title, "subtitle": args.subtitle, "eyebrow": args.eyebrow,
+        "figure": args.figure, "figure_label": args.figure_label,
+    }
+    page = open(TEMPLATE, encoding="utf-8").read()
+    for k, v in vals.items():
+        page = page.replace("{{" + k + "}}", html.escape(v))
+    page = (page.replace("{{title_size}}", str(size)).replace("{{title_lh}}", str(lh))
+                .replace("{{fig_display}}", "block" if args.figure else "none"))
+
+    out = os.path.abspath(args.out)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = os.path.join(tmp, "cover.html")
+        open(src, "w", encoding="utf-8").write(page)
+        subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                        "--force-device-scale-factor=1", "--window-size=1200,630",
+                        "--virtual-time-budget=8000", f"--screenshot={out}", "file://" + src],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not os.path.exists(out):
+        sys.exit("Render failed: no image written.")
+    print(out)
+
+
+if __name__ == "__main__":
+    main()

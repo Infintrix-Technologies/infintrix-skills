@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Infintrix blog cover / social image, 1200x630 (og:image size).
+     Deep Navy background, one slash-cut device at 50 degrees (Blue band + thin Sky band),
+     reversed logo bottom-left, Poppins 600 headline, JetBrains Mono path eyebrow,
+     optional key figure sitting on the Blue band. Filled in by
+     infintrix-blog-writer/scripts/render_cover.py; placeholders are {{name}}. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0B1F3F}
+  .c{position:relative;width:1200px;height:630px;background:#0B1F3F;font-family:Inter,sans-serif}
+  /* 50 degree slash cut: horizontal run over 630px = 630/tan(50deg) = 528.6px */
+  .band{position:absolute;top:0;left:0;width:1200px;height:630px}
+  .blue{background:#164A91;clip-path:polygon(1238px 0,1398px 0,869px 630px,709px 630px)}
+  .sky{background:#3C80C2;clip-path:polygon(1128px 0,1168px 0,639px 630px,599px 630px)}
+  .txt{position:absolute;left:80px;top:96px;width:640px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#8FBDEB;letter-spacing:0}
+  h1{font-family:Poppins,sans-serif;font-weight:600;font-size:60px;line-height:68px;letter-spacing:-1.5px;color:#fff;margin:22px 0 22px}
+  p{font-size:24px;line-height:36px;color:#D9E7F6;margin:0;width:560px}
+  .logo{position:absolute;left:80px;bottom:64px;display:flex;align-items:center;gap:14px}
+  .wm{font-family:Poppins,sans-serif;font-weight:500;line-height:1}
+  .wm b{display:block;font-weight:500;font-size:34px;background:linear-gradient(90deg,#fff,#8FBDEB);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.5px}
+  .wm span{display:block;font-size:14.3px;color:#fff;margin-top:3px}
+  .fig{position:absolute;right:96px;top:250px;text-align:center;color:#fff}
+  .fig .n{font-family:Poppins,sans-serif;font-weight:600;font-size:120px;line-height:1}
+  .fig .l{font-family:"JetBrains Mono",monospace;font-size:18px;color:#D9E7F6;margin-top:6px}
+</style></head>
+<body><div class="c">
+  <div class="band sky"></div>
+  <div class="band blue"></div>
+  <div class="txt">
+    <div class="eyebrow">{{eyebrow}}</div>
+    <h1 style="font-size:{{title_size}}px;line-height:{{title_lh}}px">{{title}}</h1>
+    <p>{{subtitle}}</p>
+  </div>
+  <div class="fig" style="display:{{fig_display}}"><div class="n">{{figure}}</div><div class="l">{{figure_label}}</div></div>
+  <div class="logo">
+    <svg width="96" height="46" viewBox="0 0 100 48"><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="#5C9AD6"/><polygon points="61,0 80,0 39,48 20,48" fill="#FFFFFF"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="#5C9AD6"/></svg>
+    <div class="wm"><b>infintrix</b><span>Technologies</span></div>
+  </div>
+</div></body></html>

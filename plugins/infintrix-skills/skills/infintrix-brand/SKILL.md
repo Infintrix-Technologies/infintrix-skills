@@ -63,5 +63,13 @@ Talk like the senior engineer in the room: Plain, Accountable (dates, owners, nu
 ## Interface
 Light by default: white, Ink text, one Infintrix Blue primary action per screen. Dark variant on Deep Navy with a #5C9AD6 primary button and dark text. Radius 8 px controls, 12 px panels. Focus ring Sky Blue. Mono for IDs and numbers, tabular figures in tables.
 
+## Blog covers and social images
+Size 1200 x 630 (og:image). Use `templates/blog-cover.html`; the blog writer fills it with `scripts/render_cover.py`.
+- Deep Navy background with one slash cut: a Blue #164A91 band and a thin Sky #3C80C2 band at 50 degrees on the right.
+- Reversed logo (brackets #5C9AD6, white slash, white to #8FBDEB wordmark) bottom-left, with clear space.
+- Eyebrow in JetBrains Mono blue-300 as a path (`/erpnext-cost`), headline Poppins 600 white in sentence case, one-sentence subtitle in Inter blue-100.
+- Optional key figure (Poppins 600, white) sitting on the Blue band with a short mono label. Only a real number from the article.
+- No photos behind text, no gradient backgrounds, no extra shapes, no emoji.
+
 ## Checks before delivering
 Logo from the SVG above and never mirrored, clear space of one stroke width, reversed version on dark, Sky Blue never for small text, gradient used at most once per view, one slash device per layout at 50 degrees, Poppins weights 500-600 only, copy plain and specific.

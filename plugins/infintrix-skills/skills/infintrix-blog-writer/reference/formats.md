@@ -7,11 +7,14 @@ Length 1,200-2,000 words unless asked otherwise. Write it as Markdown only (the 
 ```
 ---
 title: <55-65 chars, primary keyword near the start>
-slug: <short-kebab-case, no year unless the post is time-bound>
+slug: <short-kebab-case, no year unless the post is time-bound; also used as-is for the `route` field>
+meta_title: <50-60 chars for search results and og:title; defaults to title>
 meta_description: <140-155 chars, includes keyword and a reason to click>
 blogger: <Blogger name from `erp_blog.py options`>
 blog_category: <Blog Category name from `erp_blog.py options`>
-meta_image: <optional: image URL or /files/... path>
+cover_image: <slug>.png   # 1200x630, made with scripts/render_cover.py (required)
+cover_alt: <optional alt text; defaults to title>
+canonical_url: <optional; defaults to https://infintrixtech.com/blog/<slug>>
 primary_keyword: <one>
 secondary_keywords: [<3-6>]
 target_pages: [<the 1-3 infintrixtech.com pages this post exists to push>]
