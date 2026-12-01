@@ -292,6 +292,9 @@ def cmd_publish(args):
         "meta_description": seo_desc,
         "custom_keywords": keywords(meta),
         "published": 1 if args.live else 0,
+        # Route is the bare slug: the Next.js site serves /blog/<route>, so never prefix
+        # "blog/" or the category ("blog/erp-implementation/<slug>" is wrong).
+        "route": slug,
     }
     if meta.get("meta_image"):
         doc["meta_image"] = meta["meta_image"]
@@ -315,11 +318,10 @@ def cmd_publish(args):
             existing = r["data"][0]
             break
 
-    if existing:
+    if existing:                                         # PUT also corrects an old prefixed route
         res = api("PUT", f"/api/resource/Blog%20Post/{urllib.parse.quote(existing['name'])}", doc)
         action = "Updated"
     else:
-        doc["route"] = f"blog/{category}/{slug}" if not meta.get("route") else meta["route"]
         res = api("POST", "/api/resource/Blog%20Post", doc)
         action = "Created"
     d = res.get("data", {})
@@ -355,7 +357,7 @@ def cmd_publish(args):
     print(f"{action} Blog Post '{d.get('name')}' ({state}).")
     print(f"Desk: {url}/app/blog-post/{urllib.parse.quote(str(d.get('name')))}")
     if d.get("route"):
-        print(f"Page: {url}/{d['route']}")
+        print(f"Route: {d['route']}  ->  {SITE_URL}/blog/{d['route']}")
 
 
 def main():

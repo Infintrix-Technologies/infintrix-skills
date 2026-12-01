@@ -60,6 +60,8 @@ After publishing, check the script's `Meta:` line reports the tag count, keyword
 4. Add `cover_image: <slug>.png` (path relative to the Markdown file) and optionally `cover_alt:` to the front matter. `publish` uploads it as a public file attached to the post. `--image FILE` overrides it.
 If Chrome isn't available, say so and ask the user for an image rather than publishing without one.
 
+**Route is the bare slug.** The `route` field must be exactly the front-matter `slug` (e.g. `erpnext-implementation-hidden-costs`), never `blog/<category>/<slug>` or `blog/<slug>`: the Next.js site adds `/blog/` itself. The script sets it on create and update; if `publish` prints a route with a `/` in it, fix it before going further.
+
 **Draft first, then live only on a yes.**
 - `python3 scripts/erp_blog.py publish posts/<slug>.md --dry-run` previews the payload.
 - `python3 scripts/erp_blog.py publish posts/<slug>.md` creates (or updates, matched by slug or title) the post as a **draft** (`published = 0`). Give the user the Desk link it prints.
@@ -100,4 +102,5 @@ If Chrome isn't available, say so and ask the user for an image rather than publ
 - [ ] Editor notes attached below the `<!-- editor-notes -->` marker: target pages, URLs used (checked live or not), facts and sources, placeholders, suggested internal links from existing posts.
 - [ ] Cover image rendered from the brand template, checked by eye, set as `cover_image`.
 - [ ] Front matter has `meta_title` (<=60), `meta_description` (<=155), `primary_keyword`, `secondary_keywords`; the publish output shows meta tags, keywords and image all set.
+- [ ] `route` is the bare slug (no `blog/` or category prefix).
 - [ ] Publishing: Markdown content type, saved as draft unless the user said to publish live, credentials taken from environment variables and never echoed.
