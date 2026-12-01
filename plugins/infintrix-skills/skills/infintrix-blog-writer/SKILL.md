@@ -1,0 +1,86 @@
+---
+name: infintrix-blog-writer
+description: Write promotional content for Infintrix Technologies (infintrixtech.com) that sends readers to real pages on the site. Use whenever asked to write, draft, outline or rewrite a blog post, article, SEO content, LinkedIn or social post, or guest post for Infintrix, or content about ERPNext, Frappe, ERP implementation, business automation or AI agents meant to win clients for Infintrix. Each piece positions Infintrix as the partner to hire and links to existing service, offer, industry and case-study pages.
+---
+
+# Infintrix blog writer
+
+Every piece promotes Infintrix Technologies and drives readers to an existing page on infintrixtech.com. It should be useful enough that a buyer would read it even without the pitch. The user's explicit instructions override this file.
+
+Files in this skill:
+- `reference/site-map.md`: every public page (services, offers, industries, solutions, case studies, existing blog posts) with its title and description.
+- `reference/proof-points.md`: verified company facts, prices and case-study numbers. The only claims you may make without checking the site.
+- `reference/formats.md`: structures for blog articles, LinkedIn posts and guest posts.
+- `scripts/refresh_site_map.py`: rebuilds `site-map.md` from the live sitemap.
+- `scripts/erp_blog.py`: publishes articles to the **Blog Post** doctype on erp.infintrixtech.com (see "Publishing").
+
+Brand voice and visuals come from the `infintrix-brand` skill. Follow its Voice section: plain, accountable, practical. Avoid "synergy", "revolutionary", "cutting-edge", "seamless", "leverage", "world-class", exclamation marks and emoji.
+
+## Workflow
+
+1. **Pin the brief.** Find out the format (blog, LinkedIn, guest post), topic or keyword, audience (industry, region, role) and which page or service to push. If the user gives only a topic, pick the target pages yourself and state the choice. Ask only when the format or goal is unclear.
+2. **Choose the target pages.** Read `reference/site-map.md`. Pick:
+   - one **primary page** the piece exists to promote (service, industry, solution or offer page),
+   - one or two **supporting pages** (related service, cost calculator, methodology),
+   - one **case study** that proves the point,
+   - one **CTA page**: `/contact` (discovery call) for large projects, or a fixed-price `/offers/...` page for small, specific needs.
+3. **Live check.** Before using any URL, confirm it is live: fetch `https://infintrixtech.com/sitemap.xml` (or the page itself) with WebFetch or `curl -sL`. If the sitemap has relevant pages that are missing from `site-map.md`, use them and tell the user to run `python3 scripts/refresh_site_map.py`. If the site can't be reached, use the map and flag the links as "not checked live" in the editor notes.
+4. **Avoid cannibalizing.** Check the "Existing blog posts" list in the map. If a post already covers the keyword, say so and either pick a different angle (narrower industry, region or problem) or propose updating that post. Link the existing post as further reading.
+5. **Write** in the format from `reference/formats.md`. Save blog articles as a Markdown file (e.g. `posts/<slug>.md`).
+6. **Run the checks below** and attach editor notes.
+7. **Publish** blog articles to erp.infintrixtech.com as described below. LinkedIn and guest posts are delivered as text only.
+
+## Publishing to erp.infintrixtech.com (Blog Post doctype)
+
+Blog articles go to the Frappe **Blog Post** doctype on https://erp.infintrixtech.com through `scripts/erp_blog.py` (run it with the path to this skill's `scripts/` folder).
+
+**Always Markdown.** Every post uses `content_type = "Markdown"`, with the body in `content_md`. Never use HTML or Rich Text, and never write to `content` or `content_html`. The script enforces this on both create and update. Don't change it.
+
+**Credentials come from environment variables:** `INFINTRIX_ERP_API_KEY`, `INFINTRIX_ERP_API_SECRET` (and optionally `INFINTRIX_ERP_URL`). The script also reads `~/.config/infintrix/erp.env`.
+1. Run `python3 scripts/erp_blog.py check`. If it prints `OK`, the variables are already set: use them and don't ask again.
+2. If it prints `MISSING_CREDENTIALS` (first use only), ask the user for their ERPNext API key and API secret. These come from erp.infintrixtech.com → User → Settings → API Access → Generate Keys, on a user who can create Blog Posts. Suggest they run `python3 scripts/erp_blog.py setup` themselves in a terminal, since it prompts with the secret hidden. If they paste the values in chat instead, save them with
+   `printf '%s\n%s\n' "<key>" "<secret>" | python3 scripts/erp_blog.py setup`.
+   Setup writes `~/.config/infintrix/erp.env` (chmod 600) and adds a line to `~/.zshrc`/`~/.bashrc` that sources it, so the values are environment variables in every later session. Never repeat the key or secret back in chat, put them in a file inside the repo, or commit them.
+3. If `check` returns HTTP 401/403, the keys are wrong or lack permission. Ask for new ones and run `setup` again.
+
+**Front matter for publishing:** add `blogger:` and `blog_category:` (Link fields, both required). Get valid names with `python3 scripts/erp_blog.py options`. If the user hasn't chosen, pick the closest category and the default blogger, and say which you used. To check the doctype's fields on this site, run `python3 scripts/erp_blog.py fields`.
+
+**Draft first, then live only on a yes.**
+- `python3 scripts/erp_blog.py publish posts/<slug>.md --dry-run` previews the payload.
+- `python3 scripts/erp_blog.py publish posts/<slug>.md` creates (or updates, matched by slug or title) the post as a **draft** (`published = 0`). Give the user the Desk link it prints.
+- Add `--live` (sets `published = 1` and `published_on`) only after the user explicitly says to publish this post. Publishing makes it public.
+- Everything after the `<!-- editor-notes -->` marker is stripped and never published. The leading H1 is dropped because Frappe renders the title itself.
+
+## How to promote without sounding like an ad
+
+- Lead with the reader's problem (spreadsheets, slow month-end, approvals stuck in inboxes, stock nobody trusts) and teach something real. Promotion earns its place by being the obvious next step.
+- Position Infintrix through specifics: named offers with prices, the methodology, "customization that survives upgrades", consultants and developers on one team, support after go-live, and case-study numbers. Specific claims sell; adjectives do not.
+- Comparison posts (ERPNext vs X): be fair and accurate about the other product, give honest criteria, then show where ERPNext fits and why Infintrix is a good partner to implement it. Never make false or unverifiable claims about competitors.
+- Mention Infintrix naturally 3-6 times in a blog article. The "How Infintrix helps" section and the CTA carry the hard sell.
+- Match region to page: Pakistan topics → `/solutions/...` pages and `/erpnext-fbr-digital-invoicing`; UAE → `/best-erp-software-in-uae`; US → `/erp-implementation-services-usa`; industry topics → the matching industry page.
+
+## Linking rules
+
+- Only link to URLs in `site-map.md` or confirmed live. Never guess a slug.
+- Use full absolute URLs (`https://infintrixtech.com/...`) so links still work when the text is pasted into a CMS, LinkedIn or a guest site.
+- Anchor text describes the destination ("ERPNext migration services", "QuickBooks to ERPNext case study"). Vary it; never "click here".
+- Link each page once per piece. Put the primary page in the first 150 words.
+
+## Truth rules (non-negotiable)
+
+- Use only facts from `proof-points.md` or the live site. Never invent clients, testimonials, reviews, statistics, awards, certifications or partner status. Where a fact would help but you don't have it, write `[NEEDS FACT: ...]`.
+- Attribute case-study numbers to that case study and link it.
+- Industry statistics need a real, named source; otherwise state the point without a number.
+- Don't promise outcomes ("guaranteed 50% savings"). Describe what was achieved for a named project.
+
+## Checks before delivering
+
+- [ ] One clear primary page, linked in the first 150 words; CTA points to /contact or a fitting /offers/ page.
+- [ ] Every link is an absolute infintrixtech.com URL that appears in the map or was confirmed live; none duplicated.
+- [ ] At least one case-study proof point, linked.
+- [ ] No invented facts; any gaps marked `[NEEDS FACT]`.
+- [ ] Brand voice: no banned words, no emoji, no exclamation marks, sentence-case headings.
+- [ ] Doesn't duplicate an existing blog post's main keyword (or this is flagged).
+- [ ] Format rules from `formats.md` followed (front block and FAQ for blogs; single link and hashtags for LinkedIn; limited promotion and bio for guest posts).
+- [ ] Editor notes attached below the `<!-- editor-notes -->` marker: target pages, URLs used (checked live or not), facts and sources, placeholders, suggested internal links from existing posts.
+- [ ] Publishing: Markdown content type, saved as draft unless the user said to publish live, credentials taken from environment variables and never echoed.
