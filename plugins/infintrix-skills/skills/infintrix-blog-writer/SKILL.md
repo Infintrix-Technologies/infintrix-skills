@@ -12,7 +12,8 @@ Files in this skill:
 - `reference/proof-points.md`: verified company facts, prices and case-study numbers. The only claims you may make without checking the site.
 - `reference/formats.md`: structures for blog articles, LinkedIn posts and guest posts.
 - `scripts/refresh_site_map.py`: rebuilds `site-map.md` from the live sitemap.
-- `scripts/erp_blog.py`: publishes articles to the **Blog Post** doctype on erp.infintrixtech.com (see "Publishing").
+- `scripts/erp_blog.py`: publishes articles to the **Blog Post** doctype on erp.infintrixtech.com, including SEO meta fields, the `custom_meta` tag table and the cover image (see "Publishing").
+- `scripts/render_cover.py`: renders the 1200x630 cover image from the `infintrix-brand` template (`infintrix-brand/templates/blog-cover.html`) with headless Chrome.
 
 Brand voice and visuals come from the `infintrix-brand` skill. Follow its Voice section: plain, accountable, practical. Avoid "synergy", "revolutionary", "cutting-edge", "seamless", "leverage", "world-class", exclamation marks and emoji.
 
@@ -27,8 +28,9 @@ Brand voice and visuals come from the `infintrix-brand` skill. Follow its Voice 
 3. **Live check.** Before using any URL, confirm it is live: fetch `https://infintrixtech.com/sitemap.xml` (or the page itself) with WebFetch or `curl -sL`. If the sitemap has relevant pages that are missing from `site-map.md`, use them and tell the user to run `python3 scripts/refresh_site_map.py`. If the site can't be reached, use the map and flag the links as "not checked live" in the editor notes.
 4. **Avoid cannibalizing.** Check the "Existing blog posts" list in the map. If a post already covers the keyword, say so and either pick a different angle (narrower industry, region or problem) or propose updating that post. Link the existing post as further reading.
 5. **Write** in the format from `reference/formats.md`. Save blog articles as a Markdown file (e.g. `posts/<slug>.md`).
-6. **Run the checks below** and attach editor notes.
-7. **Publish** blog articles to erp.infintrixtech.com as described below. LinkedIn and guest posts are delivered as text only.
+6. **Make the cover image** (blog articles). Follow the `infintrix-brand` skill. Render it with `scripts/render_cover.py` (see "Cover image"), look at the PNG, and set `cover_image:` in the front matter.
+7. **Run the checks below** and attach editor notes.
+8. **Publish** blog articles to erp.infintrixtech.com as described below. LinkedIn and guest posts are delivered as text only.
 
 ## Publishing to erp.infintrixtech.com (Blog Post doctype)
 
@@ -43,7 +45,20 @@ Blog articles go to the Frappe **Blog Post** doctype on https://erp.infintrixtec
    Setup writes `~/.config/infintrix/erp.env` (chmod 600) and adds a line to `~/.zshrc`/`~/.bashrc` that sources it, so the values are environment variables in every later session. Never repeat the key or secret back in chat, put them in a file inside the repo, or commit them.
 3. If `check` returns HTTP 401/403, the keys are wrong or lack permission. Ask for new ones and run `setup` again.
 
-**Front matter for publishing:** add `blogger:` and `blog_category:` (Link fields, both required). Get valid names with `python3 scripts/erp_blog.py options`. If the user hasn't chosen, pick the closest category and the default blogger, and say which you used. To check the doctype's fields on this site, run `python3 scripts/erp_blog.py fields`.
+**Front matter for publishing:** add `blogger:` and `blog_category:` (Link fields, both required). Get valid names with `python3 scripts/erp_blog.py options`. If the user hasn't chosen, use blogger `Muqeet` (Muqeet Mughal) and the closest category (e.g. `erp-implementation` for implementation, cost or rollout topics; `erpnext`, `erp-software-comparison`, `ai-agents`, an industry category otherwise), and say which you used. To check the doctype's fields on this site, run `python3 scripts/erp_blog.py fields`.
+
+**Meta tags (filled on every publish).** The script sets, from the front matter:
+- `meta_title` (front-matter `meta_title`, else `title`; 60 chars max, cut at a word) and `meta_description` (155 max).
+- `custom_keywords`: `primary_keyword` + `secondary_keywords`, comma-separated.
+- `custom_meta` (child table, **Website Meta Tag** rows of `key`/`value`), rebuilt on every publish in this order: `title`, `description`, `robots` (`follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large`), `og:locale` (en_US), `og:type` (article), `og:title`, `og:description`, `og:url` (`https://infintrixtech.com/blog/<slug>`, or front-matter `canonical_url`), `og:site_name`, `article:section` (category title), `og:image`, `og:image:secure_url`, `og:image:width`, `og:image:height`, `og:image:alt`, `og:image:type`, `twitter:card` (summary_large_image), `twitter:title`, `twitter:description`, `twitter:image`, `twitter:label1/data1` (Written by / blogger full name), `twitter:label2/data2` (Time to read / N minutes).
+After publishing, check the script's `Meta:` line reports the tag count, keywords set and image set. Don't hand-edit these rows in Desk; change the front matter and republish.
+
+**Cover image (required for blog articles).** Every post needs a 1200x630 PNG cover, used as `meta_image`, `custom_featured_image`, `og:image` and `twitter:image`.
+1. Load the `infintrix-brand` skill and follow it: Deep Navy cover, one 50 degree slash-cut device, reversed logo, Poppins 600 sentence-case headline, JetBrains Mono path eyebrow, no gradient background, no emoji.
+2. Render: `python3 scripts/render_cover.py posts/<slug>.png --title "<short title>" --subtitle "<one sentence>" --eyebrow /<target-page-path> [--figure "<real number>" --figure-label "<what it counts>"]`. The figure must come from the article or `proof-points.md` (a count, or a case-study result such as `10 → 3`); leave it out rather than invent one.
+3. Open the PNG and check it: text not clipped, nothing overlapping the slash band except the figure, logo clear. Keep the title under about 60 characters.
+4. Add `cover_image: <slug>.png` (path relative to the Markdown file) and optionally `cover_alt:` to the front matter. `publish` uploads it as a public file attached to the post. `--image FILE` overrides it.
+If Chrome isn't available, say so and ask the user for an image rather than publishing without one.
 
 **Draft first, then live only on a yes.**
 - `python3 scripts/erp_blog.py publish posts/<slug>.md --dry-run` previews the payload.
@@ -83,4 +98,6 @@ Blog articles go to the Frappe **Blog Post** doctype on https://erp.infintrixtec
 - [ ] Doesn't duplicate an existing blog post's main keyword (or this is flagged).
 - [ ] Format rules from `formats.md` followed (front block and FAQ for blogs; single link and hashtags for LinkedIn; limited promotion and bio for guest posts).
 - [ ] Editor notes attached below the `<!-- editor-notes -->` marker: target pages, URLs used (checked live or not), facts and sources, placeholders, suggested internal links from existing posts.
+- [ ] Cover image rendered from the brand template, checked by eye, set as `cover_image`.
+- [ ] Front matter has `meta_title` (<=60), `meta_description` (<=155), `primary_keyword`, `secondary_keywords`; the publish output shows meta tags, keywords and image all set.
 - [ ] Publishing: Markdown content type, saved as draft unless the user said to publish live, credentials taken from environment variables and never echoed.

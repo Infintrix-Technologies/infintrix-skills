@@ -17,7 +17,15 @@ Commands:
         --live            Set published=1 (default: saved as draft, published=0).
         --blogger NAME    Override front-matter `blogger`.
         --category NAME   Override front-matter `blog_category`.
+        --image FILE      Cover image to upload (overrides front-matter `cover_image`).
         --dry-run         Show the payload without sending it.
+
+Every publish also fills the SEO fields: meta_title (<=60), meta_description (<=155),
+custom_keywords (primary + secondary keywords), and the `custom_meta` child table
+(Website Meta Tag rows: title, description, robots, og:*, article:section, twitter:*).
+If a cover image is given (front-matter `cover_image: path/to.png`, made with
+scripts/render_cover.py), it is uploaded and set as meta_image and custom_featured_image,
+and og:image / twitter:image tags are added.
 
 Standard library only. Secrets are never printed.
 """
@@ -34,6 +42,8 @@ import urllib.request
 
 ENV_FILE = os.path.expanduser("~/.config/infintrix/erp.env")
 DEFAULT_URL = "https://erp.infintrixtech.com"
+SITE_URL = "https://infintrixtech.com"          # public site the post renders on (og:url)
+ROBOTS = "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
 NOTES_MARKER = "<!-- editor-notes -->"
 
 
@@ -170,6 +180,79 @@ def parse_markdown(path):
     return meta, body.strip() + "\n"
 
 
+def clip(text, limit):
+    """Shorten to `limit` chars at a word boundary (never mid-word)."""
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit + 1].rsplit(" ", 1)[0].rstrip(" ,;:-|")
+    return cut
+
+
+def keywords(meta):
+    kws = []
+    for k in [meta.get("primary_keyword")] + list(meta.get("secondary_keywords") or []):
+        if isinstance(k, str) and k.strip() and k.strip().lower() not in (x.lower() for x in kws):
+            kws.append(k.strip())
+    return ", ".join(kws)
+
+
+def upload_file(path, docname, fieldname="meta_image", doctype="Blog Post"):
+    """Upload a public file attached to a document (Blog Post by default); returns its /files/... URL."""
+    url, key, secret = creds()
+    boundary = "----infintrix" + os.urandom(8).hex()
+    fields = {"is_private": "0", "doctype": doctype, "docname": docname, "fieldname": fieldname}
+    parts = []
+    for k, v in fields.items():
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    name = os.path.basename(path)
+    ctype = "image/png" if name.lower().endswith(".png") else (
+        "image/webp" if name.lower().endswith(".webp") else "image/jpeg")
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{name}"\r\n'
+                 f"Content-Type: {ctype}\r\n\r\n".encode() + open(path, "rb").read() + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(url + "/api/method/upload_file", data=b"".join(parts), method="POST", headers={
+        "Authorization": f"token {key}:{secret}", "Accept": "application/json",
+        "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read().decode())["message"]["file_url"]
+    except urllib.error.HTTPError as e:
+        sys.exit(f"HTTP {e.code} uploading {name}: {e.read().decode(errors='ignore')[:400]}")
+
+
+def image_size(path):
+    """(width, height) for PNG files, else None. Standard library only."""
+    with open(path, "rb") as f:
+        head = f.read(24)
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    return None
+
+
+def meta_tags(meta, title, desc, slug, author, read_time, category_title, image=None):
+    """Rows for the `custom_meta` child table (Website Meta Tag: key/value)."""
+    page = meta.get("canonical_url") or f"{SITE_URL}/blog/{slug}"
+    rows = [("title", title), ("description", desc), ("robots", ROBOTS),
+            ("og:locale", "en_US"), ("og:type", "article"), ("og:title", title),
+            ("og:description", desc), ("og:url", page), ("og:site_name", "Infintrix Technologies")]
+    if category_title:
+        rows.append(("article:section", category_title))
+    if image:
+        rows += [("og:image", image["url"]), ("og:image:secure_url", image["url"])]
+        if image.get("size"):
+            rows += [("og:image:width", str(image["size"][0])), ("og:image:height", str(image["size"][1]))]
+        rows += [("og:image:alt", image.get("alt") or title), ("og:image:type", image.get("type", "image/png"))]
+    rows += [("twitter:card", "summary_large_image"), ("twitter:title", title), ("twitter:description", desc)]
+    if image:
+        rows.append(("twitter:image", image["url"]))
+    if author:
+        rows += [("twitter:label1", "Written by"), ("twitter:data1", author)]
+    if read_time:
+        rows += [("twitter:label2", "Time to read"), ("twitter:data2", f"{read_time} minutes")]
+    return [{"key": k, "value": v} for k, v in rows if v]
+
+
 def first_paragraph(md):
     for block in re.split(r"\n\s*\n", md):
         b = block.strip()
@@ -190,6 +273,14 @@ def cmd_publish(args):
         sys.exit("MISSING_FIELDS: Blog Post needs `blogger` and `blog_category`. "
                  "Run `python3 scripts/erp_blog.py options` and add them to the front matter.")
 
+    seo_title = clip(meta.get("meta_title") or title, 60)
+    seo_desc = clip(meta.get("meta_description") or first_paragraph(body), 155)
+    image_path = args.image or meta.get("cover_image")
+    if image_path and not os.path.isabs(image_path):
+        image_path = os.path.join(os.path.dirname(os.path.abspath(args.file)), image_path)
+    if image_path and not os.path.exists(image_path):
+        sys.exit(f"Cover image not found: {image_path}. Render one with scripts/render_cover.py.")
+
     doc = {
         "title": title,
         "blogger": blogger,
@@ -197,8 +288,9 @@ def cmd_publish(args):
         "blog_intro": meta.get("meta_description") or first_paragraph(body),
         "content_type": "Markdown",
         "content_md": body,
-        "meta_title": meta.get("meta_title") or title[:60],
-        "meta_description": meta.get("meta_description", "")[:160],
+        "meta_title": seo_title,
+        "meta_description": seo_desc,
+        "custom_keywords": keywords(meta),
         "published": 1 if args.live else 0,
     }
     if meta.get("meta_image"):
@@ -208,7 +300,10 @@ def cmd_publish(args):
 
     if args.dry_run:
         preview = dict(doc, content_md=doc["content_md"][:300] + "...")
-        print(json.dumps({"slug": slug, "doc": preview}, indent=2))
+        preview["custom_meta"] = meta_tags(meta, seo_title, seo_desc, slug, blogger, None, category,
+                                           {"url": "<uploaded image>", "size": image_size(image_path)}
+                                           if image_path else None)
+        print(json.dumps({"slug": slug, "cover_image": image_path, "doc": preview}, indent=2))
         return
 
     # Update if a post with this route (or title) exists, else create.
@@ -228,7 +323,34 @@ def cmd_publish(args):
         res = api("POST", "/api/resource/Blog%20Post", doc)
         action = "Created"
     d = res.get("data", {})
+    name = d.get("name")
+
+    # Second pass: cover image + custom_meta child table (needs the saved doc for read_time and to attach files).
     url, _, _ = creds()
+    image, extra = None, {}
+    if image_path:
+        file_url = upload_file(image_path, name)
+        extra.update(meta_image=file_url, custom_featured_image=file_url)
+        image = {"url": url + file_url, "size": image_size(image_path),
+                 "alt": meta.get("cover_alt") or title,
+                 "type": "image/png" if image_path.lower().endswith(".png") else "image/jpeg"}
+    elif d.get("meta_image"):
+        mi = d["meta_image"]
+        image = {"url": mi if mi.startswith("http") else url + mi, "alt": meta.get("cover_alt") or title}
+    author = blogger
+    try:
+        author = api("GET", f"/api/resource/Blogger/{urllib.parse.quote(blogger)}")["data"].get("full_name") or blogger
+    except SystemExit:
+        pass
+    cat_title = category
+    try:
+        cat_title = api("GET", f"/api/resource/Blog%20Category/{urllib.parse.quote(category)}")["data"].get("title") or category
+    except SystemExit:
+        pass
+    extra["custom_meta"] = meta_tags(meta, seo_title, seo_desc, slug, author, d.get("read_time"), cat_title, image)
+    d = api("PUT", f"/api/resource/Blog%20Post/{urllib.parse.quote(name)}", extra).get("data", d)
+    print(f"Meta: {len(d.get('custom_meta') or [])} meta tags, keywords {'set' if d.get('custom_keywords') else 'empty'}, "
+          f"image {'set' if d.get('meta_image') else 'MISSING'}.")
     state = "published" if d.get("published") else "draft"
     print(f"{action} Blog Post '{d.get('name')}' ({state}).")
     print(f"Desk: {url}/app/blog-post/{urllib.parse.quote(str(d.get('name')))}")
@@ -250,6 +372,7 @@ def main():
     pub.add_argument("--live", action="store_true")
     pub.add_argument("--blogger")
     pub.add_argument("--category")
+    pub.add_argument("--image")
     pub.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     {"setup": cmd_setup, "check": cmd_check, "options": cmd_options,
