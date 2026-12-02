@@ -47,8 +47,8 @@ Pin down, ask only what is missing:
 - **Goal and CTA:** what the viewer should do (book a call at `/contact`, open an `/offers/...` page, follow).
 - **Topic and hook angle:** one idea per reel.
 - **Audience:** industry, region, role.
-- **Platform and length:** default 1080x1920, 30 to 45 s (hard max 60 s).
-- **Language:** English, Urdu or Roman Urdu mix. See "Language" below.
+- **Platform and length:** 1080x1920. Default length 30 to 45 s. Look at the topic first: if it needs less (one quick tip, an offer price) or more (a process walk-through, a case study), suggest a length with a one-line reason and ask the user to confirm. Never change the length without a yes. Hard max 90 s.
+- **Language:** always ask, every reel. Never assume. Offer the options in "Language" below.
 - **Style direction:** pick one from `reference/styles.md` or suggest one.
 
 Facts and numbers come only from the user or the live site (`facts.md` from the step above). `infintrix-blog-writer/reference/proof-points.md` is a backup only; check it against the site first. Never invent a figure, client name or result.
@@ -120,9 +120,23 @@ HyperFrames turns an HTML page with timed elements into a deterministic MP4 thro
 - **End card:** reversed full logo, one-line CTA, and the URL (infintrixtech.com or the exact page path).
 
 ## Language
-- **English:** default.
-- **Urdu voice-over:** ElevenLabs reads Urdu script far better than Roman Urdu. Write the spoken text in Urdu script for the voice, and show Roman Urdu or English for on-screen captions if the user wants. Keep English tech words (ERPNext, invoice, inventory) in Latin letters in both.
-- Ask in Gate 1. Do not assume.
+There is no default language. In Gate 1, ask which one to use and offer these:
+
+| Option | Voice-over | Captions |
+|---|---|---|
+| English | English | English |
+| Urdu + Roman Urdu captions | Urdu | Roman Urdu |
+| Urdu + English captions | Urdu | English |
+| Urdu + Urdu captions | Urdu | Urdu script |
+| Roman Urdu mix (Hinglish-style) | Urdu with English tech words | Roman Urdu |
+| Other | Any language ElevenLabs supports (e.g. Arabic, Spanish, German for Middle East / Europe audiences) | Same language or English |
+
+How to write it:
+- **Urdu voice-over:** ElevenLabs reads Urdu script far better than Roman Urdu. Always write the spoken text in Urdu script for the voice, even when the captions are Roman Urdu. Keep English tech words (ERPNext, invoice, inventory) in Latin letters.
+- **Roman Urdu captions:** write them by hand from the approved script, not by sounding out the Urdu. Keep spelling simple and common (e.g. "hai", "kaise", "business").
+- **Captions vs timing:** word timings come from the voice language. When captions are in a different script or language, time them per phrase (per beat), not word by word.
+- **Voices:** pass the voice language to `creative_list_voices` (`languages: ["ur"]`, `["en"]`, `["ar"]`...). For Urdu, test `eleven_v3` / `eleven_multilingual_v2` if `eleven_v4` sounds off.
+- **Fonts:** for Urdu script captions, add Noto Nastaliq Urdu (Google Fonts) next to the brand fonts. Brand fonts stay for everything in Latin letters.
 
 ## Checks before sending the final
 - Every number and claim matches the live site (or the user's words), fetched for this reel.
@@ -132,7 +146,7 @@ HyperFrames turns an HTML page with timed elements into a deterministic MP4 thro
 - All text inside the safe area and readable on a phone (watch the preview at phone size).
 - Voice-over and captions match word for word. No cut-off words at start or end.
 - Audio peaks below -1 dBFS, loudness around -14 LUFS for social.
-- Length within the brief. CTA visible for at least 2 seconds.
+- Length matches what the user confirmed in Gate 1. CTA visible for at least 2 seconds.
 - File: MP4, H.264, AAC, 1080x1920, 30 fps.
 
 ## Files in this skill
