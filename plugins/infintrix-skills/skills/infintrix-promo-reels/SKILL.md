@@ -37,6 +37,8 @@ infintrixtech.com is the source of truth. Old collateral, memory and this file c
    - **Icons and SVGs:** the site's icons, favicon, inline SVGs and linked .svg files (saved under `svg/` and `icons/`). Reuse them for feature lists, steps and service beats so the reel matches the website.
 **Product logos:** for ERPNext and other products, check `infintrix-brand/reference/logos/` first and use those files, even if the website has its own copy. The library is updated over time, so list the folder for each reel.
 
+**SVG icons:** use SVG icons on screen for feature lists, steps, flow nodes, stats and the end card contact lines (website, phone), following "Icons" in `infintrix-brand`. List the chosen icons in the Gate 2 beat table and show them in the Gate 5 style frames.
+
 3. **Only draw new graphics when the site has nothing that fits.** Then follow `infintrix-brand` (24 px grid icons, 2 px stroke, 50 degree diagonals).
 4. **Check `manifest.json`** (page, alt text, local path) and pick assets per beat. List the chosen assets in the Gate 2 beat table ("On screen" column) so the user approves them too.
 
