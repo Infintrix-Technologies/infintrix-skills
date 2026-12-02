@@ -35,6 +35,8 @@ infintrixtech.com is the source of truth. Old collateral, memory and this file c
    - **Client logos:** only the ones the site shows publicly (under `/images/clients-logos/`), for "trusted by" style beats. Show them as the site does, unchanged. No claims about a client beyond what the site says.
    - **Images:** page images, og images and case-study images from the site. A testimonial photo goes only with that person's testimonial, as on the site.
    - **Icons and SVGs:** the site's icons, favicon, inline SVGs and linked .svg files (saved under `svg/` and `icons/`). Reuse them for feature lists, steps and service beats so the reel matches the website.
+**Product logos:** for ERPNext and other products, check `infintrix-brand/reference/logos/` first and use those files, even if the website has its own copy. The library is updated over time, so list the folder for each reel.
+
 3. **Only draw new graphics when the site has nothing that fits.** Then follow `infintrix-brand` (24 px grid icons, 2 px stroke, 50 degree diagonals).
 4. **Check `manifest.json`** (page, alt text, local path) and pick assets per beat. List the chosen assets in the Gate 2 beat table ("On screen" column) so the user approves them too.
 
@@ -117,7 +119,7 @@ HyperFrames turns an HTML page with timed elements into a deterministic MP4 thro
 - **Graphic device:** one 50 degree slash per scene, leaning forward like "/". It can wipe in as the scene transition.
 - **Safe area:** keep text and logo inside 90 px from the sides, 250 px from the top and 380 px from the bottom (platform buttons and captions sit there).
 - **Motion:** clean and quick. Slide and wipe along the 50 degree angle, short fades, counters for real numbers. No bounce, no spins, no glitch effects, no emoji, no stock photos behind text.
-- **End card:** reversed full logo, one-line CTA, and the URL (infintrixtech.com or the exact page path).
+- **End card:** full logo (reversed on dark), one-line CTA, the website www.infintrixtech.com and a phone number: **+1 (307) 400-9475 for English reels**, +92 332 6699016 for Urdu, Roman Urdu and all other reels (see "Contact details" in `infintrix-brand`). The voice-over language decides which one. Always show both, for at least 2 seconds. Add the exact page path only if the reel points to a specific page.
 
 ## Language
 There is no default language. In Gate 1, ask which one to use and offer these:

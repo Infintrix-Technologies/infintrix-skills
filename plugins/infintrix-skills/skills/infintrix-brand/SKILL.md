@@ -25,6 +25,30 @@ Never redraw freehand. For Python/PIL renderers (reels, generated images) use `s
 - Minimum size: full logo 120 px / 35 mm wide; mark 24 px / 8 mm. Below 120 px use the mark alone.
 - Never stretch, recolor, mirror (the slash must lean forward), add effects, or use full color on Blue.
 
+## Partner and product logos
+Official logos for products Infintrix works with live in `reference/logos/`. Use these files in any design, reel, slide or post that names the product.
+
+| Product | File | Use |
+|---|---|---|
+| ERPNext, app icon | `reference/logos/erpnext-icon.svg` | Blue rounded square with the white E. Small spaces, nodes, lists, next to the wordmark |
+| ERPNext, wordmark | `reference/logos/erpnext-wordmark.png` | "ERPNext" in blue on a transparent background. Light surfaces; on dark, place it on a white panel |
+
+Rules:
+- Use the files as they are: never redraw, recolor, stretch or crop into the artwork.
+- Their colors belong to the product. Do not add them to the Infintrix palette.
+- Keep them secondary to the Infintrix logo, with clear space around each.
+
+**We keep updating this library.** Before designing, list `reference/logos/` and use what is there now. When the user supplies a new or updated logo, save it in that folder with a `<product>-<variant>` file name and add a row to this table.
+
+## Contact details
+| Channel | Show as |
+|---|---|
+| Website | www.infintrixtech.com (link: https://www.infintrixtech.com) |
+| Phone, English pieces | +1 (307) 400-9475 (link: tel:+13074009475) |
+| Phone, Urdu, Roman Urdu and all other pieces | +92 332 6699016 (link: tel:+923326699016) |
+
+Put the website and one phone number, chosen by the language of the piece, on every closing piece: reel end card, last slide, poster, proposal back page. Set them in JetBrains Mono. A deeper page path such as `/contact` can be added, but does not replace the website or the phone number.
+
 ## Color
 | Token | Hex | Use |
 |---|---|---|

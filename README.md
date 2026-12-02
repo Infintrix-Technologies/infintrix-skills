@@ -13,7 +13,7 @@ Shared Claude skills for the Infintrix Technologies team.
 
 | Skill | What it does |
 |---|---|
-| `infintrix-brand` | Brand guidelines (logo, color, type, voice, UI) applied whenever Claude designs or writes for Infintrix |
+| `infintrix-brand` | Brand guidelines (logo, color, type, voice, UI, plus a growing library of product logos) applied whenever Claude designs or writes for Infintrix |
 | `infintrix-blog-writer` | Writes promotional blog articles, LinkedIn posts and guest posts that link back to real infintrixtech.com pages, renders an on-brand cover image, and publishes articles as Markdown drafts to the Blog Post doctype on erp.infintrixtech.com with meta title/description, keywords and the `custom_meta` tag table filled |
 | `infintrix-client-call-reels` | Turns a Fathom-recorded client call into a 60–120 s vertical reel for LinkedIn and Instagram: real voices only, jump-cut pauses, anonymised client, on-brand captions and graphics in four rotating themes, automated QA, and the LinkedIn post |
 | `infintrix-case-studies` | Writes and manages case studies in the Case Study doctype on erp.infintrixtech.com (metrics table, hero image, publish/unpublish), which the Next.js site reads over the API |
