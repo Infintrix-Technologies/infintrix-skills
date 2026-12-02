@@ -11,7 +11,7 @@ Apply these rules to every Infintrix design. The user's explicit instructions ov
 "Open, build, close." The mark is an opening bracket, a slash and a closing bracket: a closing tag (finished code), a connection (the slash joins two parts) and an infinity ribbon (we keep supporting what we ship). Pillars: Engineered (exact angles, strict grid), Connected (slash, gradient), Dependable (white space, two steady blues).
 
 ## Logo
-Never redraw freehand. Mark SVG on a 100 x 48 grid:
+Never redraw freehand. For Python/PIL renderers (reels, generated images) use `scripts/brand_assets.py`: `logo(height, variant)` builds the logo from `reference/logo-master.svg` (full, reversed, white, ink), `font()` gives Poppins 500/600, Inter and JetBrains Mono, and `C` holds the colour tokens. Mark SVG on a 100 x 48 grid:
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 48"><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="#3C80C2"/><polygon points="61,0 80,0 39,48 20,48" fill="#164A91"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="#3C80C2"/></svg>

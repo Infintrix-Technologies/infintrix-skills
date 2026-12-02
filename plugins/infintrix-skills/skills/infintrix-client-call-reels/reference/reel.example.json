@@ -1,0 +1,334 @@
+{
+ "topic": "Warranty Fix",
+ "theme": "auto",
+ "language": "en",
+ "sources": {
+  "c1": "in/c1.mp4"
+ },
+ "client_names": [
+  "<client person name>",
+  "<client company name>"
+ ],
+ "pieces": [
+  {
+   "src": "c1",
+   "start": 1.76,
+   "speaker": "S",
+   "text": "We sell computer parts from many vendors. The same mouse can come from three different suppliers.",
+   "gap": 0,
+   "end": 8.4
+  },
+  {
+   "src": "c1",
+   "start": 8.4,
+   "speaker": "S",
+   "text": "When a customer brings an item back, we cannot tell which supplier it came from.",
+   "gap": 0.3,
+   "end": 14.24
+  },
+  {
+   "src": "c1",
+   "start": 14.24,
+   "speaker": "A",
+   "text": "I have one quick question here. Every item has a unique serial number on it.",
+   "gap": 0.3,
+   "end": 20.08
+  },
+  {
+   "src": "c1",
+   "start": 20.08,
+   "speaker": "A",
+   "text": "So why is your accountant not able to trace which supplier it came from?",
+   "gap": 0.3,
+   "end": 25.44
+  },
+  {
+   "src": "c1",
+   "start": 25.44,
+   "speaker": "S",
+   "text": "Some products only have a batch number. There are thousands of items in one batch, and we buy only a few hundred.",
+   "gap": 0.3,
+   "end": 32.88
+  },
+  {
+   "src": "c1",
+   "start": 32.88,
+   "speaker": "S",
+   "text": "So a customer can buy from another store and still claim the warranty from us. We want to prevent that.",
+   "gap": 0.3,
+   "end": 39.6
+  },
+  {
+   "src": "c1",
+   "start": 39.6,
+   "speaker": "A",
+   "text": "I got it. So whenever an item comes in, we paste a sticker on it with a unique barcode.",
+   "gap": 0.3,
+   "end": 46.0
+  },
+  {
+   "src": "c1",
+   "start": 46.0,
+   "speaker": "A",
+   "text": "Inside that barcode we store the product specification, the supplier, and the serial number.",
+   "gap": 0.3,
+   "end": 52.64
+  },
+  {
+   "src": "c1",
+   "start": 52.64,
+   "speaker": "A",
+   "text": "When the accountant scans it, he sees the exact cost, the supplier name, and when the warranty expires.",
+   "gap": 0.3,
+   "end": 60.64
+  },
+  {
+   "src": "c1",
+   "start": 60.64,
+   "speaker": "A",
+   "text": "After this meeting we will have a discovery session, then we close the scope of work and share the price and timeline.",
+   "gap": 0.3,
+   "end": 68.16
+  },
+  {
+   "src": "c1",
+   "start": 68.16,
+   "speaker": "S",
+   "text": "That is better. Now we have a clear view of how this project will be done.",
+   "gap": 0.3,
+   "end_after": 72.61
+  }
+ ],
+ "intro": {
+  "seconds": 3.2,
+  "lines": [
+   "Thousands of items in one batch.",
+   "We buy only a few hundred.",
+   "We want to prevent that."
+  ],
+  "question": "How do you stop it?"
+ },
+ "outro": {
+  "seconds": 4.4,
+  "lines": [
+   "Ask the right question.",
+   "Then build the fix."
+  ],
+  "face_piece": 6
+ },
+ "camera": {
+  "tile": [
+   960,
+   80,
+   180,
+   256
+  ],
+  "available": {
+   "c1": [
+    [
+     14.0,
+     68.0
+    ]
+   ]
+  },
+  "av_offset": 0.0
+ },
+ "grid": {
+  "frame": {
+   "src": "c1",
+   "t": 5.0
+  },
+  "blur": [
+   [
+    40,
+    20,
+    240,
+    50
+   ]
+  ],
+  "client_avatars": [
+   [
+    640,
+    190,
+    40
+   ]
+  ],
+  "awais_avatar": [
+   1050,
+   208,
+   60
+  ]
+ },
+ "chapters": [
+  {
+   "title": "The problem",
+   "slug": "the-problem",
+   "pieces": [
+    0,
+    1
+   ],
+   "layout": "client"
+  },
+  {
+   "title": "The question",
+   "slug": "the-question",
+   "pieces": [
+    2,
+    3
+   ],
+   "layout": "face"
+  },
+  {
+   "title": "The real problem",
+   "slug": "the-real-problem",
+   "pieces": [
+    4,
+    5
+   ],
+   "layout": "client"
+  },
+  {
+   "title": "The fix",
+   "slug": "the-fix",
+   "pieces": [
+    6,
+    7,
+    8
+   ],
+   "layout": "board"
+  },
+  {
+   "title": "How we work",
+   "slug": "how-we-work",
+   "pieces": [
+    9
+   ],
+   "layout": "steps"
+  },
+  {
+   "title": "Client feedback",
+   "slug": "client-feedback",
+   "pieces": [
+    10
+   ],
+   "layout": "client"
+  }
+ ],
+ "graphics": [
+  {
+   "piece": 0,
+   "word": "mouse",
+   "kind": "icon",
+   "icon": "box",
+   "text": "same item"
+  },
+  {
+   "piece": 0,
+   "word": "three",
+   "kind": "pill",
+   "text": "3 suppliers → 1 shelf"
+  },
+  {
+   "piece": 1,
+   "word": "supplier",
+   "kind": "cross",
+   "text": "Supplier unknown"
+  },
+  {
+   "piece": 2,
+   "word": "serial",
+   "kind": "pill",
+   "text": "Every item has a serial no."
+  },
+  {
+   "piece": 3,
+   "word": "trace",
+   "kind": "pill",
+   "text": "So why can't you trace it?"
+  },
+  {
+   "piece": 4,
+   "word": "batch",
+   "kind": "icon",
+   "icon": "chip",
+   "text": "1 batch number"
+  },
+  {
+   "piece": 4,
+   "word": "thousands",
+   "kind": "stat",
+   "text": "1000s",
+   "label": "items per batch"
+  },
+  {
+   "piece": 5,
+   "word": "warranty",
+   "kind": "cross",
+   "text": "Warranty claimed elsewhere"
+  },
+  {
+   "piece": 6,
+   "word": "barcode",
+   "kind": "icon",
+   "icon": "barcode",
+   "text": "unique barcode"
+  },
+  {
+   "piece": 7,
+   "word": "specification",
+   "kind": "check",
+   "text": "Product spec"
+  },
+  {
+   "piece": 7,
+   "word": "supplier",
+   "kind": "check",
+   "text": "Supplier"
+  },
+  {
+   "piece": 7,
+   "word": "serial",
+   "kind": "check",
+   "text": "Serial number"
+  },
+  {
+   "piece": 8,
+   "word": "cost",
+   "kind": "check",
+   "text": "Exact cost"
+  },
+  {
+   "piece": 8,
+   "word": "warranty",
+   "kind": "check",
+   "text": "Warranty expiry"
+  },
+  {
+   "kind": "steps",
+   "items": [
+    {
+     "text": "Discovery session",
+     "piece": 9,
+     "word": "discovery"
+    },
+    {
+     "text": "Scope of work",
+     "piece": 9,
+     "word": "scope"
+    },
+    {
+     "text": "Price & timeline",
+     "piece": 9,
+     "word": "price"
+    }
+   ]
+  },
+  {
+   "piece": 10,
+   "word": "clear",
+   "kind": "quote",
+   "text": "Now we have a clear view."
+  }
+ ],
+ "verify_ok": []
+}
