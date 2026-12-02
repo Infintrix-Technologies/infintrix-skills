@@ -35,6 +35,7 @@ Same environment variables as the blog writer: `INFINTRIX_ERP_API_KEY`, `INFINTR
    `python3 ../infintrix-blog-writer/scripts/render_cover.py case-studies/<slug>.png --title "<client>: <outcome>" --subtitle "<one sentence>" --eyebrow /case-studies/<slug> --figure "<primary number, e.g. 10 → 3>" --figure-label "<what it measures>"`
    Look at the PNG before using it. Set `hero_image: <slug>.png` in the front matter.
 6. **Save unpublished.** `python3 scripts/erp_case_study.py save case-studies/<slug>.md --dry-run`, then without `--dry-run`. Give the user the Desk link. Check the output reports the metric rows and hero image.
+   Editing an existing case study keeps its published state: a live one stays live after `save`, so treat edits to live records as public changes and confirm them with the user first.
 7. **Publish only on an explicit yes** for this case study: `save ... --live` (sets `is_published=1` and `publication_date` if empty). Unpublish with `unpublish <slug>`.
 8. **After publishing**, add the new result to `infintrix-blog-writer/reference/proof-points.md` (client, measured result, `/case-studies/<slug>`) so blog posts can cite it, once the page is live on the site.
 
