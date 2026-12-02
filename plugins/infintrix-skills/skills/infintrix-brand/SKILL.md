@@ -49,6 +49,15 @@ Rules:
 
 Put the website and one phone number, chosen by the language of the piece, on every closing piece: reel end card, last slide, poster, proposal back page. Set them in JetBrains Mono. A deeper page path such as `/contact` can be added, but does not replace the website or the phone number.
 
+## Icons
+Use SVG icons in designs, reels, slides and posts wherever an item, step, feature or contact line benefits from one.
+
+- SVG only: no emoji, icon fonts or raster (PNG, JPG) icons.
+- Take icons from the website first (infintrixtech.com inline and linked SVGs), and product logos from `reference/logos/`.
+- When the site has nothing that fits, draw one: 24 px grid, 2 px stroke, square caps, mitred corners, diagonals at 50 degrees where possible.
+- Color: Infintrix Blue on light, blue-300 on dark. Product logos keep their own colors.
+- One icon style per piece, at one consistent size within a group.
+
 ## Color
 | Token | Hex | Use |
 |---|---|---|
