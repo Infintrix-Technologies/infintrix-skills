@@ -1,0 +1,102 @@
+/* Infintrix brand tokens for 1080x1920 reels. Source of truth: infintrix-brand/SKILL.md */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  /* Core colors */
+  --ix-blue: #164A91;      /* Infintrix Blue (blue-700) */
+  --ix-sky: #3C80C2;       /* Sky Blue (blue-500), 24px+ only */
+  --ix-ink: #0B0F14;
+  --ix-navy: #0B1F3F;      /* Deep Navy (blue-900) */
+  --ix-mist: #EEF4FB;
+  --ix-white: #FFFFFF;
+  /* Ramp */
+  --ix-blue-100: #D9E7F6;
+  --ix-blue-200: #B5CFEC;
+  --ix-blue-300: #8FBDEB;  /* small text on navy */
+  --ix-blue-400: #5C9AD6;  /* reversed brackets, dark-mode primary */
+  --ix-neutral-500: #7A869A;
+  /* Signature gradient: once per scene max, never a background */
+  --ix-gradient: linear-gradient(90deg, #1544A8, #3D82C6);
+
+  /* Type */
+  --ix-font-head: "Poppins", sans-serif;
+  --ix-font-body: "Inter", sans-serif;
+  --ix-font-mono: "JetBrains Mono", monospace;
+
+  /* Reel frame + safe area */
+  --ix-w: 1080px;
+  --ix-h: 1920px;
+  --ix-safe-x: 90px;
+  --ix-safe-top: 250px;
+  --ix-safe-bottom: 380px;
+
+  /* Slash device angle: 50 degrees, leaning forward like "/" */
+  --ix-slash-angle: 50deg;
+}
+
+.ix-stage {
+  width: var(--ix-w);
+  height: var(--ix-h);
+  background: var(--ix-navy);
+  color: var(--ix-white);
+  font-family: var(--ix-font-body);
+  position: relative;
+  overflow: hidden;
+}
+
+.ix-safe {
+  position: absolute;
+  left: var(--ix-safe-x);
+  right: var(--ix-safe-x);
+  top: var(--ix-safe-top);
+  bottom: var(--ix-safe-bottom);
+}
+
+.ix-headline {
+  font-family: var(--ix-font-head);
+  font-weight: 600;          /* 500 or 600 only, never 700 */
+  font-size: 88px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: none;      /* sentence case, never all caps */
+}
+
+.ix-eyebrow {
+  font-family: var(--ix-font-mono);
+  font-size: 34px;
+  color: var(--ix-blue-300);
+}
+
+.ix-caption {
+  font-family: var(--ix-font-body);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.2;
+  color: var(--ix-white);
+}
+.ix-caption .ix-active { color: var(--ix-blue-300); }
+
+.ix-figure {
+  font-family: var(--ix-font-head);
+  font-weight: 600;
+  font-size: 180px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ix-gradient-text {
+  background: var(--ix-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slash band: a tall rotated bar. Angle the band so its long edge runs at 50 degrees, leaning like "/". */
+.ix-slash {
+  position: absolute;
+  width: 260px;
+  height: 3200px;
+  background: var(--ix-blue);
+  transform: rotate(40deg); /* long edge at 50 degrees from horizontal, leaning forward */
+  transform-origin: center;
+}
+.ix-slash--thin { width: 70px; background: var(--ix-sky); }
