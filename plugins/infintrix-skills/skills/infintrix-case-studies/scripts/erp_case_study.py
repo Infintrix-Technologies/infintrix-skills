@@ -14,7 +14,8 @@ Commands:
     list                  List case studies (name, slug, title, published).
     get NAME|SLUG [-o F]  Export one case study as Markdown with front matter (edit, then `save`).
     save FILE.md          Create or update (matched by slug) from Markdown + front matter.
-        --live            Set is_published=1 (default: saved unpublished).
+        --live            Set is_published=1. Without it a new record is saved unpublished and an
+                          existing one keeps its current state (editing a live one stays live).
         --image FILE      Hero image to upload (overrides front-matter `hero_image`).
         --dry-run         Show the payload without sending it.
     unpublish NAME|SLUG   Set is_published=0.
@@ -145,7 +146,9 @@ def cmd_save(a):
         print("Warning: [NEEDS FACT] placeholders present; saving unpublished.")
     slug = meta.get("slug") or slugify(meta["title"])
     doc = {k: meta[k] for k in SCALARS if meta.get(k)}
-    doc.update(slug=slug, content=body, measurable_metrics=metrics, is_published=1 if a.live else 0)
+    doc.update(slug=slug, content=body, measurable_metrics=metrics)
+    if a.live:
+        doc["is_published"] = 1      # otherwise an update keeps the current state; a new record starts unpublished
     if "is_gated" in doc:
         doc["is_gated"] = 1 if str(doc["is_gated"]).lower() in ("1", "true", "yes") else 0
     if a.live and not doc.get("publication_date"):
@@ -169,7 +172,7 @@ def cmd_save(a):
         d = erp.api("PUT", f"/api/resource/{DT}/{urllib.parse.quote(name)}", doc)["data"]
         action = "Updated"
     else:
-        d = erp.api("POST", f"/api/resource/{DT}", doc)["data"]
+        d = erp.api("POST", f"/api/resource/{DT}", dict(doc, is_published=doc.get("is_published", 0)))["data"]
         action = "Created"
     if local_image:
         url = erp.upload_file(local_image, d["name"], "hero_image", "Case Study")
