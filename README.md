@@ -17,6 +17,7 @@ Shared Claude skills for the Infintrix Technologies team.
 | `infintrix-blog-writer` | Writes promotional blog articles, LinkedIn posts and guest posts that link back to real infintrixtech.com pages, renders an on-brand cover image, and publishes articles as Markdown drafts to the Blog Post doctype on erp.infintrixtech.com with meta title/description, keywords and the `custom_meta` tag table filled |
 | `infintrix-client-call-reels` | Turns a Fathom-recorded client call into a 60–120 s vertical reel for LinkedIn and Instagram: real voices only, jump-cut pauses, anonymised client, on-brand captions and graphics in four rotating themes, automated QA, and the LinkedIn post |
 | `infintrix-case-studies` | Writes and manages case studies in the Case Study doctype on erp.infintrixtech.com (metrics table, hero image, publish/unpublish), which the Next.js site reads over the API |
+| `infintrix-promo-reels` | Makes short vertical promo reels: ElevenLabs for the voice-over only, all visuals built by Claude in HyperFrames with `infintrix-brand`. Stops for approval at every step (brief, script, voice, style frames, preview, final) |
 
 ## Adding a skill
 
@@ -39,3 +40,7 @@ This writes `~/.config/infintrix/erp.env` (chmod 600) and sources it from your s
 ```
 python3 plugins/infintrix-skills/skills/infintrix-blog-writer/scripts/refresh_site_map.py
 ```
+
+## infintrix-promo-reels setup
+
+Needs Node.js 22+ and FFmpeg for HyperFrames (`npx hyperframes init` installs its agent skills). Voice-over uses the ElevenLabs connector; the fallback script needs `ELEVENLABS_API_KEY` set as an environment variable. Not for client-call reels, which use Awais's real voice only.
