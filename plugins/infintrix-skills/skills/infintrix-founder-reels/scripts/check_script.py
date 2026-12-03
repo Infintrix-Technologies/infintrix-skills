@@ -4,9 +4,10 @@ import pathlib
 import re
 import sys
 
-BEATS = [("Hook", 10, 18), ("Trust", 24, 36), ("Big idea", 28, 46), ("Proof 1", 35, 56),
-         ("Proof 2", 22, 40), ("Rule", 24, 38), ("Close", 8, 16), ("CTA", 10, 18)]
-TOTAL = (190, 230)
+BEATS = [("Hook", 12, 22), ("Trust", 34, 46), ("Big idea", 30, 48), ("Proof 1", 40, 62),
+         ("Proof 2", 22, 42), ("Rule", 30, 46), ("Close", 10, 18), ("CTA", 12, 22)]
+TOTAL = (210, 260)
+TUM = ["jao", "suno", "pucho", "poocho", "likho", "dekho", "karo", "rahe ho", "owner ho"]
 HYPE = ["revolutionary", "seamless", "cutting-edge", "world-class", "leverage", "synergy", "follow"]
 
 text = pathlib.Path(sys.argv[1]).read_text()
@@ -24,6 +25,7 @@ for name, body in found:
         errors.append(f"{name}: unfilled placeholder")
     if "!" in body:
         errors.append(f"{name}: exclamation mark")
+    errors += [f"{name}: tum form '{w}', use aap form" for w in TUM if re.search(rf"\b{w}\b", body, re.I)]
     errors += [f"{name}: avoid '{w}'" for w in HYPE if re.search(rf"\b{w}", body, re.I)]
 if not TOTAL[0] <= total <= TOTAL[1]:
     errors.append(f"total {total} words, expected {TOTAL[0]}-{TOTAL[1]}")

@@ -33,7 +33,7 @@ Cover both brands in the trust beat: Muqeet (years in software, confirmed certif
 
 ## Script
 - Roman Urdu with common English business words. Short spoken sentences.
-- 75 to 90 seconds, about 150 words a minute. Count the words and state the estimate.
+- 80 to 100 seconds, about 155 words a minute. Natural full sentences matter more than a shorter reel. Count the words and state the estimate.
 - One idea per reel. Structure in `reference/structure.md`.
 - Give 3 hook options and say which you would pick and why.
 - If there is no real result for a proof, word it as the goal ("humara goal yeh hota hai") or ask for a story.

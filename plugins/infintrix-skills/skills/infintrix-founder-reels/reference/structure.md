@@ -1,4 +1,4 @@
-# Talking-head structure (about 80-90 s)
+# Talking-head structure (about 80-100 s, times are proportions)
 
 | Beat | Time | Job |
 |---|---|---|
