@@ -27,7 +27,7 @@ Cover both brands in the trust beat: Muqeet (years in software, confirmed certif
 2. Topic: the user's, else the next one in `reference/topic-bank.md` not in `reference/script-log.md`. Say which you picked.
 3. Proof: choose from `reference/proof-bank.md`. If none fits, follow "No matching proof" there.
 4. Write all eight beats with `reference/script-formula.md`. Match the tone and length of `reference/example-script.md` without reusing its lines beyond the fixed patterns.
-5. Save as `reels/founder-NN/script.md`, one `**Beat** text` paragraph per beat, and run `python3 scripts/check_script.py <file>`. Fix until it prints OK.
+5. Save as `reels/founder-NN/script.md`, one `**Beat** text` paragraph per beat, and run `python3 scripts/check_script.py <file>`. Fix until it prints OK. The checker only counts form: also read every line aloud and rewrite any fragment into a full spoken sentence.
 6. Deliver in the same shape every time: 3 hooks with your pick, the script with timestamps, shot list, recording guide, word count and estimate, facts used with sources, and what to confirm. Stop for approval.
 7. After approval add a row to `reference/script-log.md` and commit it to the infintrix-skills repo (the installed copy is replaced on update). If you cannot commit, give the user the row.
 

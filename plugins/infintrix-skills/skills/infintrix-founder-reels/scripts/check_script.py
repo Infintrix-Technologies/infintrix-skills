@@ -4,7 +4,7 @@ import pathlib
 import re
 import sys
 
-BEATS = [("Hook", 10, 18), ("Trust", 15, 24), ("Big idea", 28, 46), ("Proof 1", 35, 56),
+BEATS = [("Hook", 10, 18), ("Trust", 24, 36), ("Big idea", 28, 46), ("Proof 1", 35, 56),
          ("Proof 2", 22, 40), ("Rule", 24, 38), ("Close", 8, 16), ("CTA", 10, 18)]
 TOTAL = (190, 230)
 HYPE = ["revolutionary", "seamless", "cutting-edge", "world-class", "leverage", "synergy", "follow"]
