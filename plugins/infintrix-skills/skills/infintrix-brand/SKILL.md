@@ -47,6 +47,8 @@ Rules:
 | Phone, English pieces | +1 (307) 400-9475 (link: tel:+13074009475) |
 | Phone, Urdu, Roman Urdu and all other pieces | +92 332 6699016 (link: tel:+923326699016) |
 
+Exception: Muqeet's founder reels use +92 309 6699016 (see `infintrix-founder-reels`).
+
 Put the website and one phone number, chosen by the language of the piece, on every closing piece: reel end card, last slide, poster, proposal back page. Set them in JetBrains Mono. A deeper page path such as `/contact` can be added, but does not replace the website or the phone number.
 
 ## Icons

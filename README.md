@@ -19,6 +19,8 @@ Shared Claude skills for the Infintrix Technologies team.
 | `infintrix-case-studies` | Writes and manages case studies in the Case Study doctype on erp.infintrixtech.com (metrics table, hero image, publish/unpublish), which the Next.js site reads over the API |
 | `infintrix-promo-reels` | Makes short vertical promo reels: ElevenLabs for the voice-over only, all visuals built by Claude in HyperFrames with `infintrix-brand`. Stops for approval at every step (brief, script, voice, style frames, preview, final) |
 
+`infintrix-founder-reels` writes Muqeet's talking-head scripts with shot list and recording guide, calculates years from the start dates, and edits the raw footage into a 9:16 reel.
+
 ## Adding a skill
 
 Create `plugins/infintrix-skills/skills/<name>/SKILL.md`, bump `version` in `plugin.json`, push, then teammates run `/plugin marketplace update infintrix-skills`.

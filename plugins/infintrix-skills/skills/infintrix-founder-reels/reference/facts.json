@@ -1,0 +1,19 @@
+{
+  "confirmed_on": "2026-12-03",
+  "founder": {
+    "name": "Muqeet Mughal",
+    "title": "Founder & CEO",
+    "software_since": "2019",
+    "software_since_note": "Month not confirmed. Counted from January 2019. Ask for the month.",
+    "certifications": ["Frappe certification"],
+    "certifications_note": "Exact certificate name and year not given. Say 'Frappe certified' only. Do not say ERPNext certified without confirmation.",
+    "phone": "+92 309 6699016",
+    "website": "www.infintrixtech.com"
+  },
+  "company": {
+    "name": "Infintrix Technologies",
+    "founded": "2021-03",
+    "projects_delivered": "30+",
+    "projects_source": "infintrixtech.com, fetched 2026-12-03. Re-fetch for every reel."
+  }
+}
