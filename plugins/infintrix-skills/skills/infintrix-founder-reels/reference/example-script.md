@@ -1,4 +1,4 @@
-# Example: "ERP lene se pehle" (facts as of 2026-12-03)
+# Example: "ERP lene se pehle" (approved 2026-12-03)
 
 **Hook** Agar aap business owner hain aur ERP lene ka soch rahe hain, to yeh ek galti mat kijiye.
 
