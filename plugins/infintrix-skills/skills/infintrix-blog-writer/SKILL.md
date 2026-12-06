@@ -7,6 +7,10 @@ description: Write promotional content for Infintrix Technologies (infintrixtech
 
 Every piece promotes Infintrix Technologies and drives readers to an existing page on infintrixtech.com. It should be useful enough that a buyer would read it even without the pitch. The user's explicit instructions override this file.
 
+## Theme
+
+Infintrix content is **light**, Alpine ERP content is **dark**, every time, unless the user explicitly asks otherwise for that request. See "Theme rule" in `infintrix-brand` / `alpine-erp-brand`.
+
 ## Brands: Infintrix or Alpine ERP
 
 Ask which brand if it is not clear. **Infintrix** gets everything below. **Alpine ERP** content is LinkedIn posts, social posts and guest posts only:

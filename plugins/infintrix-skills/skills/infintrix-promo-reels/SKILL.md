@@ -14,6 +14,10 @@ Short vertical reels that sell an Infintrix service, offer or idea. The user's e
 
 **Not for:** reels cut from Fathom client-call recordings. Those use Awais's real voice only and have their own rules. Never put an AI voice on a real client call, and never mix call footage into these reels.
 
+## Theme
+
+Infintrix content is **light**, Alpine ERP content is **dark**, every time, unless the user explicitly asks otherwise for that request. See "Theme rule" in `infintrix-brand` / `alpine-erp-brand`.
+
 ## Brands: Infintrix or Alpine ERP
 
 The same team makes content for **Infintrix Technologies** (default) and **Alpine ERP**. Ask which brand in the brief if it is not clear.

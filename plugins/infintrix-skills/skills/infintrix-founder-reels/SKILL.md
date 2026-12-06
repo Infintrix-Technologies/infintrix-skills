@@ -7,6 +7,10 @@ description: Write and edit talking-head reels for Muqeet Mughal, Founder & CEO 
 
 Muqeet speaks to camera with a mic in hand. The goal is leads from **business owners**, not likes from freelancers or other ERP consultants. The user's explicit instructions override this file. Load `infintrix-brand` before designing anything.
 
+## Theme
+
+Infintrix content is **light**, Alpine ERP content is **dark**, every time, unless the user explicitly asks otherwise for that request. See "Theme rule" in `infintrix-brand` / `alpine-erp-brand`.
+
 ## Brands
 
 Muqeet is the founder of Infintrix, so these reels are Infintrix reels. For a reel about **Alpine ERP** in his voice, the same hard rules and gates apply, but load `alpine-erp-brand` for any on-screen design, and take every Alpine fact (role, years, numbers, clients) from the user or alpineerp.com. Never carry Infintrix figures from `facts.json` or `proof-bank.md` into an Alpine reel.

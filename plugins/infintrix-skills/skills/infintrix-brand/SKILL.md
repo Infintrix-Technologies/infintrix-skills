@@ -5,6 +5,10 @@ description: Infintrix Technologies brand guidelines. Use whenever asked to desi
 
 # Infintrix Technologies brand (v1.1)
 
+## Theme rule (always)
+
+**Infintrix is always light.** Every reel, cover, post graphic, slide, mock-up and page uses a light ground (white or Mist) with Ink text and Infintrix Blue accents. Use the dark theme only when the user explicitly asks for it in that request. This overrides any line below or in other skills that puts Deep Navy as the ground of a cover, reel or end card; Deep Navy is then only text, a band or an accent on light.
+
 Apply these rules to every Infintrix design. The user's explicit instructions override this file. Visual reference: `reference/brand-kit.html`. Master logo with embedded wordmark: `reference/logo-master.svg` (also http://infintrixtech.com/logo.svg).
 
 ## Brand idea

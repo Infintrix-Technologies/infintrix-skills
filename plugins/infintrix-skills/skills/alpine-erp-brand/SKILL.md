@@ -5,6 +5,10 @@ description: Alpine ERP (alpineerp.com) brand guidelines. Use whenever asked to 
 
 # Alpine ERP brand
 
+## Theme rule (always)
+
+**Alpine ERP is always dark.** Every reel, cover, post graphic, slide, mock-up and page uses Basalt as the ground with Snow text and lime accents. Use a light theme only when the user explicitly asks for it in that request, and then follow the Snow variants below.
+
 Apply these rules to every Alpine ERP design. The user's explicit instructions override this file. Full visual reference: `reference/brand-kit.html` (read it for lockups, UI examples and applications).
 
 ## Logo

@@ -7,6 +7,10 @@ description: Make short vertical social reels from Infintrix (or Alpine ERP) cli
 
 Turn a Fathom-recorded Google Meet call into a 60–120 s vertical reel (1080x1920, 30 fps, H.264 + AAC) for LinkedIn and Instagram. The goal is ERPNext leads: Awais should come across as a confident senior solution provider who asks the right question and then builds the fix. The user's explicit instructions override this file, **except the hard rules**.
 
+## Theme
+
+Infintrix content is **light**, Alpine ERP content is **dark**, every time, unless the user explicitly asks otherwise for that request. See "Theme rule" in `infintrix-brand` / `alpine-erp-brand`.
+
 ## Brands
 
 Default is Infintrix. For a call that belongs to **Alpine ERP**, the hard rules and workflow are the same; the person's title and company line come from the user (never reuse "Awais / Infintrix Technologies"), and `render.py` is themed for Infintrix, so tell the user Alpine captions and graphics need the `alpine-erp-brand` tokens (Basalt, Snow, Summit Lime, Space Grotesk, Inter) applied before rendering.
