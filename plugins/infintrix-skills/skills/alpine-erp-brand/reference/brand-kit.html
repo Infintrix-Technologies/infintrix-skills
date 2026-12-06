@@ -1,0 +1,499 @@
+<title>Alpine ERP Brand Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a documentation-style brand manual. Sticky section index, wide specimen panels that stay dark (the logo's native ground), running text on the page theme. */
+:root{
+  --lime:#BCF84A; --basalt:#111317; --snow:#F4F5F8;
+  --bg:#F7F8FA; --fg:#111317; --muted:#5B6372; --line:#DDE1E8; --surface:#FFFFFF; --surface2:#EEF0F4;
+  --accent-text:#4F7400; --chip:#E6F7BF;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C0E11; --fg:#F4F5F8; --muted:#9BA3B2; --line:#262B33; --surface:#14171C; --surface2:#1B1F26;
+  --accent-text:#BCF84A; --chip:#27330F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C0E11; --fg:#F4F5F8; --muted:#9BA3B2; --line:#262B33; --surface:#14171C; --surface2:#1B1F26;
+  --accent-text:#BCF84A; --chip:#27330F; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1;letter-spacing:-0.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:58px}
+.brandline{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;white-space:nowrap}
+.brandline svg{width:28px;height:28px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover{color:var(--fg);background:var(--surface2)}
+
+/* hero */
+.hero{background:var(--basalt);color:var(--snow);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:72px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:#A9B1C0;max-width:46ch;margin-top:20px;font-size:18px}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid #2B313A;border-radius:99px;color:#C4CAD6}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(100%,340px);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+
+/* sections */
+section{padding-block:72px;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(28px,4vw,40px)}
+.sec-head p{color:var(--muted);max-width:62ch;margin-top:12px}
+.sec-head .label{padding-top:8px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;min-height:240px;padding:28px}
+.p-dark{background:var(--basalt);color:var(--snow)}
+.p-lime{background:var(--lime);color:var(--basalt)}
+.p-snow{background:var(--snow);color:var(--basalt)}
+.p-mid{background:#2A2F38;color:var(--snow)}
+.caption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:10px;font-size:14px}
+.caption span:last-child{color:var(--muted);text-align:right}
+.btn{font:500 13px var(--body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{background:var(--surface2)}
+
+/* logo lockups */
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup svg{height:64px;width:auto}
+.wm{font-family:var(--display);font-size:38px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.wm b{font-weight:500;letter-spacing:-0.02em;margin-left:.12em;color:var(--lime)}
+.p-snow .wm b,.p-lime .wm b{color:#4F7400}
+.p-lime .wm b{color:inherit}
+.stack{flex-direction:column;text-align:center;gap:14px}
+.stack svg{height:96px}
+.clear{position:relative;padding:44px;border:1.5px dashed rgba(188,248,74,.55);display:inline-block}
+.clear svg{display:block;width:150px;height:auto}
+.clear i{position:absolute;font:500 11px var(--mono);color:var(--lime);font-style:normal}
+.clear .xt{top:12px;left:50%;transform:translateX(-50%)}
+.clear .xl{left:15px;top:50%;transform:translateY(-50%)}
+.sizes{display:flex;align-items:flex-end;gap:28px}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:8px;font:12px var(--mono);color:#A9B1C0}
+
+/* misuse */
+.dont{position:relative}
+.dont .panel{min-height:170px}
+.dont .x{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#F0524F;color:#fff;font:700 13px/22px var(--mono);text-align:center}
+.dont svg{width:80px;height:auto}
+
+/* color */
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.sw .chip{height:132px;padding:14px;display:flex;align-items:flex-end;justify-content:space-between;font-family:var(--display);font-weight:600;font-size:20px}
+.sw .chip small{font:500 11px var(--mono);opacity:.75}
+.sw dl{margin:0;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font:12.5px var(--mono)}
+.sw dt{color:var(--muted)}
+.sw dd{margin:0}
+.sw button.hex{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.sw button.hex:focus-visible{outline:2px solid var(--accent-text)}
+.sw .use{padding:0 14px 14px;color:var(--muted);font-size:13.5px}
+.ratio{height:56px;margin-top:16px;border-radius:12px;overflow:hidden;display:flex}
+.ratio div{display:flex;align-items:center;padding-left:12px;font:500 12px var(--mono)}
+.sem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.sem div{border-radius:10px;padding:14px;font:500 13px var(--mono);color:#0B0D10}
+.sem div span{display:block;font-weight:400;opacity:.75;margin-top:2px}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.pairs div{border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:600;border:1px solid var(--line)}
+.pairs small{font:11px var(--mono);opacity:.8}
+
+/* type */
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.spec .big{font-size:96px;line-height:1;font-weight:700}
+.spec .abc{font-size:20px;color:var(--muted);word-break:break-all;line-height:1.4}
+.spec .tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font:12px var(--mono);padding:4px 9px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.scale{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.scale .row{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;padding:16px 24px;border-top:1px solid var(--line)}
+.scale .row:first-child{border-top:0}
+.scale .row .label{text-transform:none;letter-spacing:0}
+.scale .row > :last-child{min-width:0;overflow-wrap:anywhere}
+
+/* voice */
+.voice{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.voice h3{font-size:22px}
+.voice p{color:var(--muted);font-size:15px}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.say > div{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--surface)}
+.say .yes .label{color:var(--accent-text)}
+.say .no .label{color:#E5534B}
+.say blockquote{margin:10px 0 0;font-family:var(--display);font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.say .no blockquote{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(229,83,75,.5)}
+
+/* ui */
+.ui{background:var(--basalt);border-radius:14px;padding:28px;color:var(--snow);display:flex;flex-direction:column;gap:20px}
+.ui.light{background:var(--snow);color:var(--basalt)}
+.row-ui{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.b{font:600 14px var(--body);border-radius:8px;padding:10px 18px;border:1px solid transparent;cursor:pointer}
+.b.pri{background:var(--lime);color:var(--basalt)}
+.b.sec{background:transparent;color:var(--snow);border-color:#3A414C}
+.b.ter{background:#1E232B;color:var(--snow)}
+.light .b.pri{background:var(--basalt);color:var(--lime)}
+.light .b.sec{color:var(--basalt);border-color:#C5CAD3}
+.light .b.ter{background:#E6E9EE;color:var(--basalt)}
+.st{font:500 12px var(--mono);padding:4px 9px;border-radius:99px;display:inline-flex;gap:6px;align-items:center}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.mini{background:#171A20;border:1px solid #262B33;border-radius:12px;overflow:hidden;font-size:14px}
+.mini .tr{display:grid;grid-template-columns:1.2fr 1fr .8fr .9fr;gap:12px;padding:11px 16px;border-top:1px solid #262B33;align-items:center}
+.mini .tr:first-child{border-top:0;background:#1B1F26;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8A93A3}
+.mini .tr span:nth-child(3){font-family:var(--mono);text-align:right}
+.mini-wrap{overflow-x:auto}
+.mini{min-width:440px}
+
+/* apps */
+.card{width:min(100%,340px);aspect-ratio:1.75;border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.card.front{background:var(--basalt);color:var(--snow);align-items:flex-start}
+.card.front svg{height:46px;width:auto}
+.card.back{background:var(--lime);color:var(--basalt)}
+.card .nm{font:700 17px var(--display)}
+.card small{display:block;font:11px/1.5 var(--mono);opacity:.8}
+.tab{display:flex;align-items:center;gap:8px;background:#262B33;color:var(--snow);padding:9px 16px;border-radius:10px 10px 0 0;font:13px var(--body);width:max-content}
+.tab svg{width:16px;height:16px}
+.avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;background:var(--basalt);display:flex;align-items:center;justify-content:center}
+.avatar svg{width:100%;height:100%}
+.icons{display:flex;gap:22px;align-items:flex-end}
+
+footer{padding-block:40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:48px}
+  .hero-art{order:-1;justify-content:flex-start}.hero-art svg{width:160px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pairs,.sem{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:52px}
+}
+@media(max-width:560px){
+  .g2,.g3,.g4,.say{grid-template-columns:1fr}
+  .scale .row{grid-template-columns:1fr;gap:4px}
+  .spec .big{font-size:64px}
+  .lockup svg{height:48px}.wm{font-size:28px}
+  .brandline span{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background .15s}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="160 185 704 653">
+      <polygon fill="var(--m1,#BCF84A)" points="512,185 864,838 688,838 512,512 336,838 160,838"/>
+      <polygon fill="var(--m2,#F4F5F8)" points="512,612 634,838 390,838"/>
+    </symbol>
+    <symbol id="tile" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="260" fill="var(--t,#111317)"/>
+      <polygon fill="var(--m1,#BCF84A)" points="512,185 864,838 688,838 512,512 336,838 160,838"/>
+      <polygon fill="var(--m2,#F4F5F8)" points="512,612 634,838 390,838"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandline"><svg aria-hidden="true"><use href="#tile"/></svg><span>Alpine ERP</span></div>
+    <nav aria-label="Sections">
+      <a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#ui">Interface</a><a href="#apps">Applications</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label" style="color:#8A93A3">Brand kit · v1.0 · alpineerp.com</div>
+      <h1 style="margin-top:16px">Built to carry the <em>whole business</em> uphill.</h1>
+      <p>Alpine ERP brings finance, inventory, sales and people into one place. This kit sets out how the brand looks and sounds, so everything we ship is recognisably ours.</p>
+      <div class="meta"><span class="pill">Summit Lime</span><span class="pill">Basalt</span><span class="pill">Snow</span><span class="pill">Space Grotesk + Inter</span></div>
+    </div>
+    <div class="hero-art"><svg role="img" aria-label="Alpine ERP app icon"><use href="#tile"/></svg></div>
+  </div>
+</div>
+
+<main>
+<!-- LOGO -->
+<section id="logo"><div class="wrap">
+  <div class="sec-head"><div class="label">Logo</div><div><h2>A peak with a base camp.</h2>
+    <p>The mark is a stylised A built as a mountain. The lime ridge is the climb; the white triangle is the base camp where every team starts. The edges are straight and the angles are fixed, so reproduce it from the master artwork and never redraw it.</p></div></div>
+
+  <div class="grid g2">
+    <div><div class="panel p-dark"><div class="lockup"><svg role="img" aria-label="Alpine ERP mark"><use href="#mark"/></svg><div class="wm">Alpine<b>ERP</b></div></div></div>
+      <div class="caption"><strong>Primary lockup</strong><span>Mark with no tile, Alpine in Snow, ERP in Summit Lime. Default for web, docs and decks</span></div></div>
+    <div><div class="panel p-dark"><div class="lockup stack"><svg role="img" aria-label="Alpine ERP mark" style="height:120px"><use href="#mark"/></svg><div class="wm">Alpine<b>ERP</b></div></div></div>
+      <div class="caption"><strong>Stacked lockup</strong><span>Square spaces, covers, signage</span></div></div>
+  </div>
+
+  <div class="grid g4" style="margin-top:16px">
+    <div><div class="panel p-dark" style="min-height:180px"><svg style="width:100px;height:auto" role="img" aria-label="Mark on dark"><use href="#mark"/></svg></div><div class="caption"><strong>On Basalt</strong><span>Full colour</span></div></div>
+    <div><div class="panel p-snow" style="min-height:180px"><svg style="width:100px;height:auto;--m1:#111317;--m2:#BCF84A" role="img" aria-label="Mark on light"><use href="#mark"/></svg></div><div class="caption"><strong>On Snow</strong><span>Basalt ridge, lime camp</span></div></div>
+    <div><div class="panel p-lime" style="min-height:180px"><svg style="width:100px;height:auto;--m1:#111317;--m2:#111317" role="img" aria-label="Mark on lime"><use href="#mark"/></svg></div><div class="caption"><strong>On Lime</strong><span>Single colour Basalt</span></div></div>
+    <div><div class="panel p-mid" style="min-height:180px"><svg style="width:100px;height:auto;--m1:#F4F5F8;--m2:#F4F5F8" role="img" aria-label="Mark in white"><use href="#mark"/></svg></div><div class="caption"><strong>On photo or grey</strong><span>Single colour Snow</span></div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:40px">
+    <div><div class="panel p-dark" style="min-height:300px"><div class="clear"><i class="xt">x</i><i class="xl">x</i><svg role="img" aria-label="Clear space diagram"><use href="#mark"/></svg></div></div>
+      <div class="caption"><strong>Clear space</strong><span>x = ¼ of the mark height, on every side</span></div></div>
+    <div><div class="panel p-dark" style="min-height:300px"><div class="sizes">
+        <div><svg style="width:96px;height:96px"><use href="#tile"/></svg>96 px</div>
+        <div><svg style="width:48px;height:48px"><use href="#tile"/></svg>48 px</div>
+        <div><svg style="width:24px;height:24px"><use href="#tile"/></svg>24 px</div>
+        <div><svg style="width:16px;height:16px"><use href="#tile"/></svg>16 px · min</div>
+      </div></div>
+      <div class="caption"><strong>Minimum size</strong><span>16 px on screen · 6 mm in print. Below 24 px use the tile alone, without the wordmark.</span></div></div>
+  </div>
+
+  <h3 style="font-size:24px;margin:48px 0 16px">Please don’t</h3>
+  <div class="grid g4">
+    <div class="dont"><div class="panel p-dark"><svg style="transform:scaleX(1.5)"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Stretch or squash the mark</span></div></div>
+    <div class="dont"><div class="panel p-dark"><svg style="--m1:#FF6A3D;--m2:#4DA3FF"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Change the brand colours</span></div></div>
+    <div class="dont"><div class="panel p-dark"><svg style="transform:rotate(180deg)"><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Rotate or flip it</span></div></div>
+    <div class="dont"><div class="panel p-snow"><svg><use href="#mark"/></svg></div><span class="x">×</span><div class="caption"><span style="text-align:left;color:inherit">Put lime on a light background</span></div></div>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button class="btn" data-copy-svg="tile">Copy app icon SVG</button>
+    <button class="btn" data-copy-svg="mark">Copy mark-only SVG</button>
+    <span id="svgmsg" class="label" role="status"></span>
+  </div>
+</div></section>
+
+<!-- COLOR -->
+<section id="color"><div class="wrap">
+  <div class="sec-head"><div class="label">Color</div><div><h2>Basalt does the work. Lime makes the point.</h2>
+    <p>Three brand colours and a cool grey ramp. Keep roughly 60% Basalt or Snow, 30% neutrals and no more than 10% Summit Lime, so the lime always reads as the thing to look at. Click any value to copy it.</p></div></div>
+
+  <div class="grid g3">
+    <div class="sw"><div class="chip" style="background:#BCF84A;color:#111317">Summit Lime<small>Primary accent</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#BCF84A">#BCF84A</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="188 248 74">188 248 74</button></dd><dt>HSL</dt><dd><button class="hex" data-copy="hsl(81 94% 63%)">81 94% 63%</button></dd></dl>
+      <p class="use">Calls to action, highlights, the logo ridge. Never as text on a light background.</p></div>
+    <div class="sw"><div class="chip" style="background:#111317;color:#F4F5F8">Basalt<small>Primary ground</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#111317">#111317</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="17 19 23">17 19 23</button></dd><dt>HSL</dt><dd><button class="hex" data-copy="hsl(220 15% 8%)">220 15% 8%</button></dd></dl>
+      <p class="use">Backgrounds, headlines, body text on light surfaces.</p></div>
+    <div class="sw"><div class="chip" style="background:#F4F5F8;color:#111317;border-bottom:1px solid var(--line)">Snow<small>Secondary ground</small></div>
+      <dl><dt>HEX</dt><dd><button class="hex" data-copy="#F4F5F8">#F4F5F8</button></dd><dt>RGB</dt><dd><button class="hex" data-copy="244 245 248">244 245 248</button></dd><dt>HSL</dt><dd><button class="hex" data-copy="hsl(225 20% 97%)">225 20% 97%</button></dd></dl>
+      <p class="use">Light backgrounds, text on Basalt, the logo’s base camp.</p></div>
+  </div>
+
+  <div class="ratio" aria-label="Colour proportion 60 30 10">
+    <div style="flex:60;background:#111317;color:#F4F5F8">60% Basalt / Snow</div>
+    <div style="flex:30;background:#2A2F38;color:#F4F5F8">30% Neutrals</div>
+    <div style="flex:10;background:#BCF84A;color:#111317;padding-left:8px">10%</div>
+  </div>
+
+  <h3 style="font-size:22px;margin:40px 0 14px">Neutral ramp</h3>
+  <div class="ratio" style="height:84px;margin-top:0">
+    <div style="flex:1;background:#111317;color:#F4F5F8">900<br></div>
+    <div style="flex:1;background:#1B1F26;color:#F4F5F8">800</div>
+    <div style="flex:1;background:#2A2F38;color:#F4F5F8">700</div>
+    <div style="flex:1;background:#4A5260;color:#F4F5F8">600</div>
+    <div style="flex:1;background:#8A93A3;color:#111317">400</div>
+    <div style="flex:1;background:#C9CED8;color:#111317">300</div>
+    <div style="flex:1;background:#E6E9EE;color:#111317">200</div>
+    <div style="flex:1;background:#F4F5F8;color:#111317">100</div>
+  </div>
+  <p class="label" style="margin-top:8px">#111317 · #1B1F26 · #2A2F38 · #4A5260 · #8A93A3 · #C9CED8 · #E6E9EE · #F4F5F8</p>
+
+  <h3 style="font-size:22px;margin:40px 0 14px">Status colours</h3>
+  <div class="sem">
+    <div style="background:#3DD68C">Success<span>#3DD68C</span></div>
+    <div style="background:#FFB84D">Warning<span>#FFB84D</span></div>
+    <div style="background:#FF6B66">Critical<span>#FF6B66</span></div>
+    <div style="background:#5BB0FF">Info<span>#5BB0FF</span></div>
+  </div>
+  <p style="color:var(--muted);margin-top:10px;font-size:14px">Status colours are for system feedback only. They are separate from the brand accent and never used for decoration.</p>
+
+  <h3 style="font-size:22px;margin:40px 0 14px">Approved pairings</h3>
+  <div class="pairs">
+    <div style="background:#111317;color:#BCF84A">Lime on Basalt<small>15.4 : 1</small></div>
+    <div style="background:#111317;color:#F4F5F8">Snow on Basalt<small>17.5 : 1</small></div>
+    <div style="background:#BCF84A;color:#111317">Basalt on Lime<small>15.4 : 1</small></div>
+    <div style="background:#F4F5F8;color:#111317">Basalt on Snow<small>17.5 : 1</small></div>
+  </div>
+  <p style="color:var(--muted);margin-top:10px;font-size:14px">Lime on Snow or white fails contrast. On light pages use Basalt for text and a deep lime (<span class="mono">#4F7400</span>, 5.6 : 1) for links and small accents.</p>
+</div></section>
+
+<!-- TYPE -->
+<section id="type"><div class="wrap">
+  <div class="sec-head"><div class="label">Typography</div><div><h2>Angular headlines, quiet body text.</h2>
+    <p>Space Grotesk gives headlines the same sharp geometry as the mark. Inter keeps long screens of numbers and tables easy to read. JetBrains Mono is for IDs, codes and figures that need to line up. All three are free on Google Fonts.</p></div></div>
+
+  <div class="grid g3">
+    <div class="spec"><div class="label">Display</div><div class="big" style="font-family:var(--display)">Aa</div>
+      <div><strong style="font-family:var(--display);font-size:22px">Space Grotesk</strong></div>
+      <div class="abc" style="font-family:var(--display);font-weight:600">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="tags"><span class="tag">Medium 500</span><span class="tag">Semibold 600</span><span class="tag">Bold 700</span></div></div>
+    <div class="spec"><div class="label">Text</div><div class="big" style="font-family:var(--body);font-weight:500">Aa</div>
+      <div><strong style="font-size:22px">Inter</strong></div>
+      <div class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="tags"><span class="tag">Regular 400</span><span class="tag">Medium 500</span><span class="tag">Semibold 600</span></div></div>
+    <div class="spec"><div class="label">Data</div><div class="big" style="font-family:var(--mono);font-weight:500">Aa</div>
+      <div><strong style="font-family:var(--mono);font-size:20px">JetBrains Mono</strong></div>
+      <div class="abc" style="font-family:var(--mono);font-size:17px">INV-2048 · SKU-7731 · 1,284.50 · PO/2026/0192</div>
+      <div class="tags"><span class="tag">Regular 400</span><span class="tag">Medium 500</span></div></div>
+  </div>
+
+  <div class="scale">
+    <div class="row"><span class="label">Display · 64/68</span><span style="font:700 clamp(32px,6vw,64px)/1.05 var(--display);letter-spacing:-.03em">Run it all from one place</span></div>
+    <div class="row"><span class="label">H1 · 40/44</span><span style="font:700 40px/1.1 var(--display);letter-spacing:-.02em">Inventory, finally in sync</span></div>
+    <div class="row"><span class="label">H2 · 28/34</span><span style="font:600 28px/1.2 var(--display);letter-spacing:-.02em">Close the month in days, not weeks</span></div>
+    <div class="row"><span class="label">H3 · 20/26</span><span style="font:600 20px/1.3 var(--display)">Purchase orders awaiting approval</span></div>
+    <div class="row"><span class="label">Body · 16/26</span><span style="font:400 16px/1.6 var(--body);max-width:60ch">Every order, invoice and stock movement is recorded once and visible to everyone who needs it. Nobody has to ask which spreadsheet is current.</span></div>
+    <div class="row"><span class="label">Small · 14/20</span><span style="font:400 14px/1.45 var(--body);color:var(--muted)">Last synced 2 minutes ago · 38 items need review</span></div>
+    <div class="row"><span class="label">Label · 12 mono</span><span class="label">Accounts receivable · Q4 2026</span></div>
+  </div>
+</div></section>
+
+<!-- VOICE -->
+<section id="voice"><div class="wrap">
+  <div class="sec-head"><div class="label">Voice</div><div><h2>Plain, steady, and a little dry.</h2>
+    <p>People use an ERP when the stakes are real: payroll, stock, tax. Our writing should sound like an experienced colleague who has done this before and does not need to impress anyone.</p></div></div>
+
+  <div class="grid g3">
+    <div class="voice"><h3>Clear</h3><p>Use the word the user would use. Say “invoice”, not “billing artefact”. One idea per sentence, active voice.</p></div>
+    <div class="voice"><h3>Steady</h3><p>No hype, no exclamation marks, no alarm. When something goes wrong, say what happened and what to do next.</p></div>
+    <div class="voice"><h3>Specific</h3><p>Numbers over adjectives. “Cuts month-end close from 9 days to 3” beats “dramatically faster”.</p></div>
+  </div>
+
+  <div class="say">
+    <div class="yes"><div class="label">We say</div><blockquote>Your stock counts match across all 4 warehouses.</blockquote></div>
+    <div class="no"><div class="label">We don’t say</div><blockquote>Unlock supercharged inventory synergy!</blockquote></div>
+    <div class="yes"><div class="label">We say</div><blockquote>Payment failed. Check the card details and try again.</blockquote></div>
+    <div class="no"><div class="label">We don’t say</div><blockquote>Oops! Something went wrong 😬</blockquote></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="voice"><div class="label">Tagline</div><h3 style="font-size:28px">Run the whole business from base camp.</h3></div>
+    <div class="voice"><div class="label">Boilerplate · 25 words</div><p style="color:var(--fg)">Alpine ERP is business software that brings finance, inventory, sales and people into one system, so growing companies can plan from a single, trusted view.</p></div>
+  </div>
+</div></section>
+
+<!-- UI -->
+<section id="ui"><div class="wrap">
+  <div class="sec-head"><div class="label">Interface</div><div><h2>Dense, calm, and easy to scan.</h2>
+    <p>Product screens default to Basalt with Snow text. Lime is reserved for the single primary action on a screen and for the selected state. Corners are 8 px on controls and 12 px on panels, to echo the tile’s soft edge against the sharp mark.</p></div></div>
+
+  <div class="grid g2">
+    <div class="ui">
+      <div class="label" style="color:#8A93A3">Buttons · dark</div>
+      <div class="row-ui"><button class="b pri">Approve order</button><button class="b sec">Save draft</button><button class="b ter">Cancel</button></div>
+      <div class="label" style="color:#8A93A3">Status</div>
+      <div class="row-ui">
+        <span class="st" style="background:#12301F;color:#3DD68C">Paid</span>
+        <span class="st" style="background:#3A2A0D;color:#FFB84D">Pending</span>
+        <span class="st" style="background:#3A1514;color:#FF6B66">Overdue</span>
+        <span class="st" style="background:#10263D;color:#5BB0FF">Draft</span>
+      </div>
+    </div>
+    <div class="ui light">
+      <div class="label" style="color:#5B6372">Buttons · light</div>
+      <div class="row-ui"><button class="b pri">Approve order</button><button class="b sec">Save draft</button><button class="b ter">Cancel</button></div>
+      <div class="label" style="color:#5B6372">Status</div>
+      <div class="row-ui">
+        <span class="st" style="background:#D6F5E5;color:#0E6B3F">Paid</span>
+        <span class="st" style="background:#FFEBC9;color:#8A5300">Pending</span>
+        <span class="st" style="background:#FFDAD8;color:#A3201B">Overdue</span>
+        <span class="st" style="background:#DAEBFF;color:#1B5FA8">Draft</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px"><svg style="width:28px;height:28px"><use href="#tile"/></svg><strong style="font-family:var(--display);font-size:18px">Open invoices</strong></div>
+      <button class="b pri">New invoice</button>
+    </div>
+    <div class="mini-wrap"><div class="mini">
+      <div class="tr"><span>Customer</span><span>Number</span><span>Amount</span><span>Status</span></div>
+      <div class="tr"><span>Northwind Supply</span><span class="mono">INV-2048</span><span>12,480.00</span><span><span class="st" style="background:#12301F;color:#3DD68C">Paid</span></span></div>
+      <div class="tr"><span>Tamsin &amp; Cole</span><span class="mono">INV-2049</span><span>3,915.50</span><span><span class="st" style="background:#3A2A0D;color:#FFB84D">Pending</span></span></div>
+      <div class="tr"><span>Ridgeline Freight</span><span class="mono">INV-2050</span><span>8,102.25</span><span><span class="st" style="background:#3A1514;color:#FF6B66">Overdue</span></span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<!-- APPS -->
+<section id="apps"><div class="wrap">
+  <div class="sec-head"><div class="label">Applications</div><div><h2>The mark at work.</h2>
+    <p>Examples of correct use across the touchpoints we control most. Sample names and contact details are placeholders.</p></div></div>
+
+  <div class="grid g2">
+    <div class="panel p-mid" style="gap:20px;flex-wrap:wrap;min-height:300px">
+      <div class="card front"><svg><use href="#mark"/></svg><div><div class="nm">Alpine ERP</div><small>alpineerp.com</small></div></div>
+      <div class="card back"><div><div class="nm">Jordan Ellis</div><small>Customer Success Lead</small></div><small>jordan@alpineerp.com<br>alpineerp.com</small></div>
+    </div>
+    <div class="panel p-dark" style="flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:300px;gap:24px">
+      <div>
+        <div class="tab"><svg><use href="#tile"/></svg>Dashboard · Alpine ERP</div>
+        <div style="height:2px;background:#262B33;width:100%"></div>
+      </div>
+      <div class="icons">
+        <div class="avatar"><svg><use href="#tile"/></svg></div>
+        <svg style="width:72px;height:72px"><use href="#tile"/></svg>
+        <svg style="width:40px;height:40px"><use href="#tile"/></svg>
+      </div>
+      <div class="label" style="color:#8A93A3">Browser tab · social avatar · app icon · favicon</div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel p-snow" style="flex-direction:column;align-items:stretch;gap:14px;justify-content:flex-start;min-height:200px;border:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="lockup" style="gap:10px"><svg style="height:34px;--t:#111317"><use href="#tile"/></svg><div class="wm" style="font-size:22px">Alpine<b style="color:#4F7400">ERP</b></div></div><span class="label" style="color:#5B6372">Invoice INV-2048</span></div>
+      <div style="height:1px;background:#DDE1E8"></div>
+      <div style="font-size:14px;color:#4A5260">Documents on light backgrounds use the lockup top left with the tile kept in full colour. The lime inside the tile stays legible because the tile carries its own Basalt ground.</div>
+    </div>
+    <div class="panel p-lime" style="flex-direction:column;align-items:flex-start;gap:14px;min-height:200px">
+      <svg style="width:56px;height:auto;--m1:#111317;--m2:#111317"><use href="#mark"/></svg>
+      <div style="font:700 clamp(26px,3.4vw,34px)/1.05 var(--display);letter-spacing:-.02em">Run the whole business from base camp.</div>
+      <div class="mono" style="font-size:12px">alpineerp.com</div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Alpine ERP brand kit · v1.0 · November 2026</span><span>Questions about use of the brand: <span class="mono">brand@alpineerp.com</span></span></div></footer>
+
+<script>
+(function(){
+  function copy(text,done){
+    function fallback(){
+      var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done(true)}catch(e){done(false)}
+      document.body.removeChild(t);
+    }
+    try{navigator.clipboard.writeText(text).then(function(){done(true)},fallback)}catch(e){fallback()}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var orig=b.textContent;
+    b.addEventListener('click',function(){
+      copy(b.getAttribute('data-copy'),function(ok){
+        b.textContent=ok?'Copied':'Press Ctrl+C';
+        setTimeout(function(){b.textContent=orig},1100);
+      });
+    });
+  });
+  var svgs={
+    tile:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="260" fill="#111317"/><polygon fill="#BCF84A" points="512,185 864,838 688,838 512,512 336,838 160,838"/><polygon fill="#F4F5F8" points="512,612 634,838 390,838"/></svg>',
+    mark:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 185 704 653"><polygon fill="#BCF84A" points="512,185 864,838 688,838 512,512 336,838 160,838"/><polygon fill="#F4F5F8" points="512,612 634,838 390,838"/></svg>'
+  };
+  var msg=document.getElementById('svgmsg');
+  document.querySelectorAll('[data-copy-svg]').forEach(function(b){
+    b.addEventListener('click',function(){
+      copy(svgs[b.getAttribute('data-copy-svg')],function(ok){
+        msg.textContent=ok?'SVG code copied. Paste it into a .svg file.':'Copy failed. Select the code manually.';
+        setTimeout(function(){msg.textContent=''},2500);
+      });
+    });
+  });
+})();
+</script>
