@@ -3,19 +3,19 @@ name: infintrix-brand
 description: Infintrix Technologies brand guidelines. Use whenever asked to design, mock up or write anything for Infintrix Technologies (infintrixtech.com), including Claude Design work, slides, landing pages, UI screens, social posts, proposals and marketing copy. Gives the logo geometry, colors, typography, graphic device, voice and UI rules to follow.
 ---
 
-# Infintrix Technologies brand (v1.1)
+# Infintrix Technologies brand (v1.2)
 
 ## Theme rule (always)
 
 **Infintrix is always light.** Every reel, cover, post graphic, slide, mock-up and page uses a light ground (white or Mist) with Ink text and Infintrix Blue accents. Use the dark theme only when the user explicitly asks for it in that request. This overrides any line below or in other skills that puts Deep Navy as the ground of a cover, reel or end card; Deep Navy is then only text, a band or an accent on light.
 
-Apply these rules to every Infintrix design. The user's explicit instructions override this file. Visual reference: `reference/brand-kit.html`. Master logo with embedded wordmark: `reference/logo-master.svg` (also http://infintrixtech.com/logo.svg).
+Apply these rules to every Infintrix design. The user's explicit instructions override this file. **The live website (infintrixtech.com, repo `infintrix-website-v2`) is the source of truth:** where this file and the site disagree, follow the site and update this file. Visual reference: `reference/brand-kit.html`. Master logo with embedded wordmark: `reference/logo-master.svg` (also http://infintrixtech.com/logo.svg).
 
 ## Brand idea
 "Open, build, close." The mark is an opening bracket, a slash and a closing bracket: a closing tag (finished code), a connection (the slash joins two parts) and an infinity ribbon (we keep supporting what we ship). Pillars: Engineered (exact angles, strict grid), Connected (slash, gradient), Dependable (white space, two steady blues).
 
 ## Logo
-Never redraw freehand. For Python/PIL renderers (reels, generated images) use `scripts/brand_assets.py`: `logo(height, variant)` builds the logo from `reference/logo-master.svg` (full, reversed, white, ink), `font()` gives Poppins 500/600, Inter and JetBrains Mono, and `C` holds the colour tokens. Mark SVG on a 100 x 48 grid:
+Never redraw freehand. For Python/PIL renderers (reels, generated images) use `scripts/brand_assets.py`: `logo(height, variant)` builds the logo from `reference/logo-master.svg` (full, reversed, white, ink), `font()` gives Geist (100-900), Geist Mono and Poppins 500/600 (logo wordmark only), and `C` holds the colour tokens. Mark SVG on a 100 x 48 grid:
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 48"><polygon points="61,0 80,0 100,24 80,48 61,48 81,24" fill="#3C80C2"/><polygon points="61,0 80,0 39,48 20,48" fill="#164A91"/><polygon points="20,0 39,0 19,24 39,48 20,48 0,24" fill="#3C80C2"/></svg>
@@ -53,7 +53,7 @@ Rules:
 
 Exception: Muqeet's founder reels use +92 309 6699016 (see `infintrix-founder-reels`).
 
-Put the website and one phone number, chosen by the language of the piece, on every closing piece: reel end card, last slide, poster, proposal back page. Set them in JetBrains Mono. A deeper page path such as `/contact` can be added, but does not replace the website or the phone number.
+Put the website and one phone number, chosen by the language of the piece, on every closing piece: reel end card, last slide, poster, proposal back page. Set them in Geist Mono. A deeper page path such as `/contact` can be added, but does not replace the website or the phone number.
 
 ## Icons
 Use SVG icons in designs, reels, slides and posts wherever an item, step, feature or contact line benefits from one.
@@ -81,9 +81,11 @@ Status (system feedback only, never marketing, always with icon or label): succe
 Approved text pairs: Blue on white 8.8:1, Ink on white 19.3:1, white on Blue 8.8:1, blue-300 on Navy 8.3:1.
 
 ## Typography
-- Headlines: Poppins (the wordmark's typeface) 500/600, never 700. Sentence case, never all caps. Tracking: Display 72/76 -3.5%, H1 44/50 -2.5%, H2 30/36 -2%, H3 20/28.
-- Body/UI: Inter 400/500/600, Body 16/26, Small 14/20.
-- Code, IDs, figures and eyebrows: JetBrains Mono. Eyebrows are written as paths, e.g. `/case-studies/manufacturing`.
+The website's typefaces are the brand's typefaces (client, 2026-12-06): **Geist** and **Geist Mono**, both free on Google Fonts (`next/font/google` on the site).
+- Headlines: Geist 500/600, never 700. Sentence case, never all caps. Tracking: Display 72/76 -3.5%, H1 44/50 -2.5%, H2 30/36 -2%, H3 20/28.
+- Body/UI: Geist 400/500/600, Body 16/26, Small 14/20.
+- Code, IDs, figures and eyebrows: Geist Mono. Eyebrows are written as paths, e.g. `/case-studies/manufacturing`.
+- Poppins Medium survives only inside the logo's wordmark (it is part of the logo artwork). Never set headlines or text in Poppins, Inter or JetBrains Mono.
 
 ## Graphic device: the 50 degree slash
 Everything decorative comes from the mark. Use one device per layout, always at 50 degrees, always leaning forward like "/".
@@ -106,9 +108,9 @@ Light by default: white, Ink text, one Infintrix Blue primary action per screen.
 Size 1200 x 630 (og:image). Use `templates/blog-cover.html`; the blog writer fills it with `scripts/render_cover.py`.
 - Deep Navy background with one slash cut: a Blue #164A91 band and a thin Sky #3C80C2 band at 50 degrees on the right.
 - Reversed logo (brackets #5C9AD6, white slash, white to #8FBDEB wordmark) bottom-left, with clear space.
-- Eyebrow in JetBrains Mono blue-300 as a path (`/erpnext-cost`), headline Poppins 600 white in sentence case, one-sentence subtitle in Inter blue-100.
-- Optional key figure (Poppins 600, white) sitting on the Blue band with a short mono label. Only a real number from the article.
+- Eyebrow in Geist Mono blue-300 as a path (`/erpnext-cost`), headline Geist 600 white in sentence case, one-sentence subtitle in Geist blue-100.
+- Optional key figure (Geist 600, white) sitting on the Blue band with a short mono label. Only a real number from the article.
 - No photos behind text, no gradient backgrounds, no extra shapes, no emoji.
 
 ## Checks before delivering
-Logo from the SVG above and never mirrored, clear space of one stroke width, reversed version on dark, Sky Blue never for small text, gradient used at most once per view, one slash device per layout at 50 degrees, Poppins weights 500-600 only, copy plain and specific.
+Logo from the SVG above and never mirrored, clear space of one stroke width, reversed version on dark, Sky Blue never for small text, gradient used at most once per view, one slash device per layout at 50 degrees, Geist for headlines and text at weights up to 600, Geist Mono for eyebrows and figures, copy plain and specific.

@@ -5,7 +5,7 @@ Other skills import this instead of copying colours, fonts or logo geometry:
 
     sys.path.insert(0, "<skills>/infintrix-brand/scripts"); import brand_assets as B
     B.C["blue_700"]                      # colour tokens as RGB tuples
-    B.font("poppins", 60, 600)           # Poppins 500/600, Inter 400-600, JetBrains Mono (cached download)
+    B.font("geist", 60, 600)             # Geist 100-900, Geist Mono; Poppins 500/600 for the logo wordmark only
     B.logo(120, "reversed")              # RGBA logo built from reference/logo-master.svg
     B.logo(48, "full", mark_only=True)
 
@@ -56,14 +56,16 @@ _GF = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 FONT_FILES = {
     ("poppins", 500): ("Poppins-Medium.ttf", _GF + "poppins/Poppins-Medium.ttf"),
     ("poppins", 600): ("Poppins-SemiBold.ttf", _GF + "poppins/Poppins-SemiBold.ttf"),
-    ("inter", None): ("Inter[opsz,wght].ttf", _GF + "inter/Inter%5Bopsz,wght%5D.ttf"),
-    ("mono", None): ("JetBrainsMono[wght].ttf", _GF + "jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"),
+    ("geist", None): ("Geist[wght].ttf", _GF + "geist/Geist%5Bwght%5D.ttf"),
+    ("mono", None): ("GeistMono[wght].ttf", _GF + "geistmono/GeistMono%5Bwght%5D.ttf"),
 }
 FONT_DIR = os.environ.get("INFINTRIX_FONT_DIR", os.path.expanduser("~/.cache/infintrix-brand/fonts"))
 _font_cache = {}
 
 
 def font_path(family, weight=None):
+    if family == "inter":
+        family = "geist"                             # old name: the brand body face is Geist now (matches the website)
     key = (family, weight if family == "poppins" else None)
     if key not in FONT_FILES:
         raise ValueError(f"No brand font {family} {weight}. Poppins is 500 or 600 only (never 700).")
@@ -79,14 +81,17 @@ def font_path(family, weight=None):
 
 
 def font(family, size, weight=500):
-    """family: 'poppins' (500/600), 'inter' (400-600) or 'mono' (JetBrains Mono, 400-600)."""
+    """family: 'geist' (headlines and text, up to 600), 'mono' (Geist Mono) or 'poppins' (500/600, logo wordmark only).
+    'inter' is accepted as an old alias for 'geist'."""
     from PIL import ImageFont
+    if family == "inter":
+        family = "geist"
     size = int(round(size))
     key = (family, size, weight)
     if key in _font_cache:
         return _font_cache[key]
     f = ImageFont.truetype(font_path(family, weight), size)
-    if family in ("inter", "mono"):
+    if family in ("geist", "mono"):
         try:
             axes = f.get_variation_axes()
             vals = []
@@ -191,7 +196,7 @@ def main():
     lg.add_argument("--bg", help="Background hex, e.g. 0B1F3F (default transparent)")
     a = p.parse_args()
     if a.cmd == "fonts":
-        for fam, w in (("poppins", 500), ("poppins", 600), ("inter", 400), ("mono", 500)):
+        for fam, w in (("geist", 400), ("mono", 500), ("poppins", 500), ("poppins", 600)):
             print(fam, w, font_path(fam, w))
             font(fam, 40, w)
         print("OK")
