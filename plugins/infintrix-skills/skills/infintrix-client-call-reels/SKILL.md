@@ -1,11 +1,15 @@
 ---
 name: infintrix-client-call-reels
-description: Make short vertical social reels from Infintrix client-call recordings (Fathom/Google Meet), using only the speakers' real voices. Pick the moment, jump-cut pauses and stutters, anonymise the client, add on-brand captions and graphics, run QA, and write the LinkedIn post. Use when asked for a reel, short or clip from a client meeting.
+description: Make short vertical social reels from Infintrix (or Alpine ERP) client-call recordings (Fathom/Google Meet), using only the speakers' real voices. Pick the moment, jump-cut pauses and stutters, anonymise the client, add on-brand captions and graphics, run QA, and write the LinkedIn post. Use when asked for a reel, short or clip from a client meeting.
 ---
 
 # Infintrix client-call reels
 
 Turn a Fathom-recorded Google Meet call into a 60–120 s vertical reel (1080x1920, 30 fps, H.264 + AAC) for LinkedIn and Instagram. The goal is ERPNext leads: Awais should come across as a confident senior solution provider who asks the right question and then builds the fix. The user's explicit instructions override this file, **except the hard rules**.
+
+## Brands
+
+Default is Infintrix. For a call that belongs to **Alpine ERP**, the hard rules and workflow are the same; the person's title and company line come from the user (never reuse "Awais / Infintrix Technologies"), and `render.py` is themed for Infintrix, so tell the user Alpine captions and graphics need the `alpine-erp-brand` tokens (Basalt, Snow, Summit Lime, Space Grotesk, Inter) applied before rendering.
 
 ## Hard rules (never break)
 1. **Real voices only.** No AI voice, voice cloning, synthetic speech or new dialogue. Never change what anyone meant.

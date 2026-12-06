@@ -1,11 +1,15 @@
 ---
 name: infintrix-founder-reels
-description: Write and edit talking-head reels for Muqeet Mughal, Founder & CEO of Infintrix Technologies, that build the personal brand and bring leads from business owners. Use for founder reel scripts, Roman Urdu talking-head scripts, shot lists, recording guides, or editing Muqeet's raw footage into a 9:16 reel.
+description: Write and edit talking-head reels for Muqeet Mughal, Founder & CEO of Infintrix Technologies (and Alpine ERP when asked), that build the personal brand and bring leads from business owners. Use for founder reel scripts, Roman Urdu talking-head scripts, shot lists, recording guides, or editing Muqeet's raw footage into a 9:16 reel.
 ---
 
 # Infintrix founder reels
 
 Muqeet speaks to camera with a mic in hand. The goal is leads from **business owners**, not likes from freelancers or other ERP consultants. The user's explicit instructions override this file. Load `infintrix-brand` before designing anything.
+
+## Brands
+
+Muqeet is the founder of Infintrix, so these reels are Infintrix reels. For a reel about **Alpine ERP** in his voice, the same hard rules and gates apply, but load `alpine-erp-brand` for any on-screen design, and take every Alpine fact (role, years, numbers, clients) from the user or alpineerp.com. Never carry Infintrix figures from `facts.json` or `proof-bank.md` into an Alpine reel.
 
 ## Hard rules
 1. **Never invent** a number, client, result, story, certificate or award. Unknown facts stay in [brackets] and you ask.

@@ -134,11 +134,14 @@ def safe_name(url, kind):
 
 
 def main():
+    global BASE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out")
     ap.add_argument("--pages", nargs="*", default=[], help="extra page paths, e.g. /offers /about")
     ap.add_argument("--sitemap", action="store_true", help="print all page URLs from sitemap.xml and exit")
+    ap.add_argument("--site", default=BASE, help="site root, default https://infintrixtech.com; use https://alpineerp.com for Alpine ERP")
     a = ap.parse_args()
+    BASE = a.site.rstrip("/")
 
     if a.sitemap:
         xml = get(BASE + "/sitemap.xml")
@@ -147,12 +150,12 @@ def main():
         return
 
     os.makedirs(a.out, exist_ok=True)
-    manifest, facts = [], [f"# infintrixtech.com facts (fetched live)\n"]
+    manifest, facts = [], [f"# {BASE} facts (fetched live)\n"]
     seen = set()
 
     # Always grab the master logo.
     pages = ["/"] + [p if p.startswith("/") else "/" + p for p in a.pages]
-    extra = [{"src": "/logo.svg", "alt": "Infintrix master logo", "kind": "image"}]
+    extra = [{"src": "/logo.svg", "alt": "master logo", "kind": "image"}]
 
     for page in pages:
         url = BASE + page

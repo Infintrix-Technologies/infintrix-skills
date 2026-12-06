@@ -1,11 +1,21 @@
 ---
 name: infintrix-blog-writer
-description: Write promotional content for Infintrix Technologies (infintrixtech.com) that sends readers to real pages on the site. Use whenever asked to write, draft, outline or rewrite a blog post, article, SEO content, LinkedIn or social post, or guest post for Infintrix, or content about ERPNext, Frappe, ERP implementation, business automation or AI agents meant to win clients for Infintrix. Each piece positions Infintrix as the partner to hire and links to existing service, offer, industry and case-study pages.
+description: Write promotional content for Infintrix Technologies (infintrixtech.com) that sends readers to real pages on the site. Use whenever asked to write, draft, outline or rewrite a blog post, article, SEO content, LinkedIn or social post, or guest post for Infintrix or Alpine ERP, or content about ERPNext, Frappe, ERP implementation, business automation or AI agents meant to win clients for Infintrix. Each piece positions Infintrix as the partner to hire and links to existing service, offer, industry and case-study pages.
 ---
 
 # Infintrix blog writer
 
 Every piece promotes Infintrix Technologies and drives readers to an existing page on infintrixtech.com. It should be useful enough that a buyer would read it even without the pitch. The user's explicit instructions override this file.
+
+## Brands: Infintrix or Alpine ERP
+
+Ask which brand if it is not clear. **Infintrix** gets everything below. **Alpine ERP** content is LinkedIn posts, social posts and guest posts only:
+- Load `alpine-erp-brand` for voice (plain, steady, a little dry, no hype, no emoji) instead of `infintrix-brand`.
+- Link only to pages on alpineerp.com that you confirmed live. Do not use `site-map.md` or `proof-points.md`; they describe Infintrix. Facts, prices and proof come from the user or the live Alpine site; gaps become `[NEEDS FACT: ...]`.
+- Alpine has no blog on erp.infintrixtech.com: never run `erp_blog.py` or `render_cover.py` for it. Deliver text only.
+- Do not cross-promote the two brands in one piece unless the user asks.
+
+Infintrix-only (headless Next.js site, content in ERPNext): blog articles on erp.infintrixtech.com, covers, the site map and publishing.
 
 Files in this skill:
 - `reference/site-map.md`: every public page (services, offers, industries, solutions, case studies, existing blog posts) with its title and description.

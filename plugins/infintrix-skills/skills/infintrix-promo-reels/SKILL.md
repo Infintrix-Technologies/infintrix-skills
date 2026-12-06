@@ -1,6 +1,6 @@
 ---
 name: infintrix-promo-reels
-description: Make short vertical promo and marketing reels (LinkedIn, Instagram, YouTube Shorts, TikTok) for Infintrix Technologies with an AI voice-over. Use when asked for a promo reel, marketing video, faceless or animated explainer, service or offer promo, or ad video for Infintrix, ERPNext or Infintrix services. ElevenLabs makes the voice-over only. Claude builds every visual in HyperFrames (HTML to MP4) using the infintrix-brand skill. Works step by step and stops for the user's approval at each gate. Not for reels cut from client calls (see "Not for").
+description: Make short vertical promo and marketing reels (LinkedIn, Instagram, YouTube Shorts, TikTok) for Infintrix Technologies or Alpine ERP with an AI voice-over. Use when asked for a promo reel, marketing video, faceless or animated explainer, service or offer promo, or ad video for Infintrix, Alpine ERP, ERPNext or their services. ElevenLabs makes the voice-over only. Claude builds every visual in HyperFrames (HTML to MP4) using the infintrix-brand skill. Works step by step and stops for the user's approval at each gate. Not for reels cut from client calls (see "Not for").
 ---
 
 # Infintrix promo reels
@@ -13,6 +13,19 @@ Short vertical reels that sell an Infintrix service, offer or idea. The user's e
 - **`infintrix-brand` skill: all branding.** Logo, colors, type, the 50 degree slash device and voice. Load it before writing any script or frame.
 
 **Not for:** reels cut from Fathom client-call recordings. Those use Awais's real voice only and have their own rules. Never put an AI voice on a real client call, and never mix call footage into these reels.
+
+## Brands: Infintrix or Alpine ERP
+
+The same team makes content for **Infintrix Technologies** (default) and **Alpine ERP**. Ask which brand in the brief if it is not clear.
+
+| | Infintrix | Alpine ERP |
+|---|---|---|
+| Brand skill | `infintrix-brand` | `alpine-erp-brand` |
+| Site | infintrixtech.com | alpineerp.com (`fetch_site_assets.py --site https://alpineerp.com`; pages live under `/en/...` and `/ar/...`) |
+| Visuals | `reference/reel-brand.css`, 50 degree slash device, product logos library | Build the tokens (Basalt, Snow, Summit Lime, Space Grotesk, Inter, JetBrains Mono) from `alpine-erp-brand`; no slash device, no `reel-brand.css`; logo only from the SVG in that skill |
+| Contact details, offers, prices, proof | `infintrix-brand` and the live site | Only from the user or the live Alpine site. Never reuse Infintrix numbers, phone numbers, case studies or clients |
+
+Everything else (gates, ElevenLabs for voice-over only, truth rules, language question) is identical for both brands. Where this file says `infintrix-brand`, read `alpine-erp-brand` for an Alpine reel.
 
 ## The golden rule: never finalize on your own
 

@@ -11,14 +11,16 @@ Shared Claude skills for the Infintrix Technologies team.
 
 ## Skills
 
+Both brands are served by this one plugin. Brand skills: `infintrix-brand`, `alpine-erp-brand`. Reels, founder reels and posts work for either brand (they ask which one). Only the items marked Infintrix-only are tied to the headless site and the ERPNext CMS at erp.infintrixtech.com.
+
 | Skill | What it does |
 |---|---|
 | `infintrix-brand` | Brand guidelines (logo, color, type, voice, UI, plus a growing library of product logos) applied whenever Claude designs or writes for Infintrix |
-| `infintrix-blog-writer` | Writes promotional blog articles, LinkedIn posts and guest posts that link back to real infintrixtech.com pages, renders an on-brand cover image, and publishes articles as Markdown drafts to the Blog Post doctype on erp.infintrixtech.com with meta title/description, keywords and the `custom_meta` tag table filled |
+| `infintrix-blog-writer` | Both brands: LinkedIn, social and guest posts. Infintrix-only: blog articles published to erp.infintrixtech.com. Writes promotional blog articles, LinkedIn posts and guest posts that link back to real infintrixtech.com pages, renders an on-brand cover image, and publishes articles as Markdown drafts to the Blog Post doctype on erp.infintrixtech.com with meta title/description, keywords and the `custom_meta` tag table filled |
 | `infintrix-client-call-reels` | Turns a Fathom-recorded client call into a 60–120 s vertical reel for LinkedIn and Instagram: real voices only, jump-cut pauses, anonymised client, on-brand captions and graphics in four rotating themes, automated QA, and the LinkedIn post |
-| `infintrix-case-studies` | Writes and manages case studies in the Case Study doctype on erp.infintrixtech.com (metrics table, hero image, publish/unpublish), which the Next.js site reads over the API |
+| `infintrix-case-studies` | Infintrix only. Writes and manages case studies in the Case Study doctype on erp.infintrixtech.com (metrics table, hero image, publish/unpublish), which the Next.js site reads over the API |
 | `alpine-erp-brand` | Alpine ERP brand guidelines (logo, color, type, voice, UI) applied whenever Claude designs or writes for Alpine ERP. Moved here from the deprecated `alpineerp/alpine-skills` repo |
-| `infintrix-promo-reels` | Makes short vertical promo reels: ElevenLabs for the voice-over only, all visuals built by Claude in HyperFrames with `infintrix-brand`. Stops for approval at every step (brief, script, voice, style frames, preview, final) |
+| `infintrix-promo-reels` | Both brands. Makes short vertical promo reels: ElevenLabs for the voice-over only, all visuals built by Claude in HyperFrames with `infintrix-brand`. Stops for approval at every step (brief, script, voice, style frames, preview, final) |
 
 `infintrix-founder-reels` writes Muqeet's talking-head scripts with shot list and recording guide, calculates years from the start dates, and edits the raw footage into a 9:16 reel.
 

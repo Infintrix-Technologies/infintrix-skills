@@ -5,6 +5,8 @@ description: Create, update, export, publish and unpublish Infintrix Technologie
 
 # Infintrix case studies
 
+**Infintrix only.** The Case Study doctype feeds the infintrixtech.com headless Next.js site. Alpine ERP has no case studies here; if asked for one, write it as a Markdown document for the user and do not touch erp.infintrixtech.com.
+
 Case studies live in the **Case Study** doctype (module Website) on https://erp.infintrixtech.com. The Next.js website renders them from the Frappe REST API, so what you save there is what visitors see at `https://infintrixtech.com/case-studies/<slug>`. The user's explicit instructions override this file.
 
 Files:
