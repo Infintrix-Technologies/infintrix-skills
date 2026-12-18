@@ -21,6 +21,7 @@ Both brands are served by this one plugin. Brand skills: `infintrix-brand`, `alp
 | `infintrix-case-studies` | Infintrix only. Writes and manages case studies in the Case Study doctype on erp.infintrixtech.com (metrics table, hero image, publish/unpublish), which the Next.js site reads over the API |
 | `alpine-erp-brand` | Alpine ERP brand guidelines (logo, color, type, voice, UI) applied whenever Claude designs or writes for Alpine ERP. Moved here from the deprecated `alpineerp/alpine-skills` repo |
 | `infintrix-promo-reels` | Both brands. Makes short vertical promo reels: ElevenLabs for the voice-over only, all visuals built by Claude in HyperFrames with `infintrix-brand`. Stops for approval at every step (brief, script, voice, style frames, preview, final) |
+| `infintrix-proposal-writer` | Infintrix only. Writes client proposals (ERPNext implementation, support and maintenance, development) as a markdown draft for approval first, then builds the branded PDF and an editable Word file from the approved markdown with `infintrix-brand` |
 
 `infintrix-founder-reels` writes Muqeet's talking-head scripts with shot list and recording guide, calculates years from the start dates, and edits the raw footage into a 9:16 reel.
 
@@ -55,6 +56,14 @@ This writes `~/.config/infintrix/erp.env` (chmod 600) and sources it from your s
 
 ```
 python3 plugins/infintrix-skills/skills/infintrix-blog-writer/scripts/refresh_site_map.py
+```
+
+## infintrix-proposal-writer setup
+
+Needs pandoc, Google Chrome or Chromium, and `pip install python-docx beautifulsoup4 pillow`. Branding (logo, Geist fonts) comes from the sibling `infintrix-brand` skill. Build an approved draft with:
+
+```bash
+python3 plugins/infintrix-skills/skills/infintrix-proposal-writer/scripts/build_proposal.py "ERPNext Support Proposal - Client.md"
 ```
 
 ## infintrix-promo-reels setup
