@@ -47,6 +47,9 @@ def main():
     a.add_argument("--eyebrow", default="/blog", help="Mono path eyebrow, e.g. /erpnext-cost")
     a.add_argument("--figure", default="", help="Optional key figure shown on the slash band, e.g. 8 or 10 → 3")
     a.add_argument("--figure-label", default="")
+    a.add_argument("--photo", default="", help="Optional topic photo (local file). Uses the photo template; pass --credit for attribution")
+    a.add_argument("--credit", default="", help="Photo credit line, e.g. 'Photo: Name, CC BY 4.0, Wikimedia Commons'")
+    a.add_argument("--photo2", default="", help="Second topic photo: uses the two-photo collage template (no slash)")
     args = a.parse_args()
 
     n = len(args.title)
@@ -55,7 +58,19 @@ def main():
         "title": args.title, "subtitle": args.subtitle, "eyebrow": args.eyebrow,
         "figure": args.figure, "figure_label": args.figure_label,
     }
-    page = open(TEMPLATE, encoding="utf-8").read()
+    tpl = TEMPLATE.replace("blog-cover.html", "blog-cover-photos.html" if args.photo2 else "blog-cover-photo.html") if args.photo else TEMPLATE
+    page = open(tpl, encoding="utf-8").read()
+    if args.photo:
+        import base64, io
+        from PIL import Image
+        im = Image.open(args.photo).convert("RGB"); im.thumbnail((1400, 1400))
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
+        page = page.replace("{{photo}}", "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode())
+        if args.photo2:
+            im2 = Image.open(args.photo2).convert("RGB"); im2.thumbnail((1400, 1400))
+            b2 = io.BytesIO(); im2.save(b2, "JPEG", quality=88)
+            page = page.replace("{{photo2}}", "data:image/jpeg;base64," + base64.b64encode(b2.getvalue()).decode())
+        page = page.replace("{{credit}}", html.escape(args.credit)).replace("{{credit_display}}", "block" if args.credit else "none")
     for k, v in vals.items():
         page = page.replace("{{" + k + "}}", html.escape(v))
     page = (page.replace("{{title_size}}", str(size)).replace("{{title_lh}}", str(lh))

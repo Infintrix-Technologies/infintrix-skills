@@ -68,11 +68,22 @@ Blog articles go to the Frappe **Blog Post** doctype on https://erp.infintrixtec
 After publishing, check the script's `Meta:` line reports the tag count, keywords set and image set. Don't hand-edit these rows in Desk; change the front matter and republish.
 
 **Cover image (required for blog articles).** Every post needs a 1200x630 PNG cover, used as `meta_image`, `custom_featured_image`, `og:image` and `twitter:image`.
-1. Load the `infintrix-brand` skill and follow it: Deep Navy cover, one 50 degree slash-cut device, reversed logo, Poppins 600 sentence-case headline, JetBrains Mono path eyebrow, no gradient background, no emoji.
-2. Render: `python3 scripts/render_cover.py posts/<slug>.png --title "<short title>" --subtitle "<one sentence>" --eyebrow /<target-page-path> [--figure "<real number>" --figure-label "<what it counts>"]`. The figure must come from the article or `proof-points.md` (a count, or a case-study result such as `10 → 3`); leave it out rather than invent one.
-3. Open the PNG and check it: text not clipped, nothing overlapping the slash band except the figure, logo clear. Keep the title under about 60 characters.
-4. Add `cover_image: <slug>.png` (path relative to the Markdown file) and optionally `cover_alt:` to the front matter. `publish` uploads it as a public file attached to the post. `--image FILE` overrides it.
+1. Load the `infintrix-brand` skill and follow it: **light cover** (Infintrix is always light; dark covers are not wanted dark), one 50 degree slash-cut device, real full-colour logo, Geist headline, Geist Mono path eyebrow, no gradient background, no emoji.
+2. Add a **topic photo** (see "Topic photo" below). The cover must show what the article is about; a text-only cover is not acceptable to the user.
+3. **Two photos preferred, slash optional.** Prefer both a main and a second topic photo (e.g. rice-mill interior + paddy field) and the slash is optional: pass `--photo main.jpg --photo2 second.jpg` to get the collage template (`blog-cover-photos.html`: text and logo left, two rounded photos right, no slash). Use the one-photo slash version only when a second good photo does not exist.
+   Render: `python3 scripts/render_cover.py posts/<slug>.png --title "<short title>" --subtitle "<one sentence>" --eyebrow /<target-page-path> --photo <photo.jpg> --credit "Photo: <artist>, <licence>, Wikimedia Commons" [--figure "<real number>" --figure-label "<what it counts>"]`. The figure must come from the article or `proof-points.md` (a count, or a case-study result such as `10 → 3`); leave it out rather than invent one.
+4. Open the PNG (vision_analyze) and check it: text not clipped, nothing overlapping the slash band except the figure, logo clear, photo sharp. Keep the title under about 60 characters.
+5. Add `cover_image: <slug>.png` (path relative to the Markdown file) and optionally `cover_alt:` to the front matter. `publish` uploads it as a public file attached to the post. `--image FILE` overrides it.
 If Chrome isn't available, say so and ask the user for an image rather than publishing without one.
+
+If Chrome aborts when run as root inside a container, launch it with `--no-sandbox` (wrap the binary and put the wrapper on PATH as `chromium`).
+
+**Topic photo (Wikimedia Commons).** Pexels, Unsplash, Pixabay and Openverse sit behind Cloudflare and refuse scripted fetches; Wikimedia Commons works.
+- MediaWiki API with a descriptive User-Agent: `action=query&generator=search&gsrsearch=<term> filetype:bitmap&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1400`. It sometimes answers `cirrussearch-too-busy-error`: retry with ~8 s sleeps.
+- Accept licences CC0, Public domain, CC BY, CC BY-SA; never NC or ND; width at least 1400. Keep artist, licence and file URL.
+- Quality matters to the user: build a PIL contact sheet of 10-20 numbered candidates, look at it, and pick a sharp, well-lit, relevant colour photo. Skip B&W archive scans (HABS/NYPL results for "rice mill"), blur, close-up faces and other companies' logos. Landscape/crop-friendly subject photos (e.g. paddy fields) often beat the literal object when literal photos are poor.
+- Credit goes on the cover chip and as a last line of the article body ("Cover photo: artist, licence, via Wikimedia Commons" + file URL). BY-SA needs credit; say so when presenting options.
+- Show the user 2 options and let him choose when the topic is new; he prefers to give feedback while work is in progress rather than have decisions made silently.
 
 **Route is the bare slug.** The `route` field must be exactly the front-matter `slug` (e.g. `erpnext-implementation-hidden-costs`), never `blog/<category>/<slug>` or `blog/<slug>`: the Next.js site adds `/blog/` itself. The script sets it on create and update; if `publish` prints a route with a `/` in it, fix it before going further.
 
@@ -81,6 +92,18 @@ If Chrome isn't available, say so and ask the user for an image rather than publ
 - `python3 scripts/erp_blog.py publish posts/<slug>.md` creates (or updates, matched by slug or title) the post as a **draft** (`published = 0`). Give the user the Desk link it prints.
 - Add `--live` (sets `published = 1` and `published_on`) only after the user explicitly says to publish this post. Publishing makes it public.
 - Everything after the `<!-- editor-notes -->` marker is stripped and never published. The leading H1 is dropped because Frappe renders the title itself.
+
+## Year stamps in titles and slugs
+
+- Stamp content with the year it will be READ in: from 1 December the target year is next year. Never write a past year.
+- Keep the year out of the `route`/slug and put it only in title, meta and body, so each annual refresh edits text and needs no redirect. Posts whose slug already has a year need a one-time move to a year-free slug with a permanent 301 in the website repo's `next.config` redirects (dev branch, user approves merge and deploy).
+
+## Refreshing existing posts
+
+Many published posts carry stale years in the title/slug ("... in 2025") and have large impressions with almost no clicks, so refreshing beats writing new where data supports it.
+1. Pull Search Console page data (last 90 days) and rank `/blog/` pages by impressions with weak CTR or position 8-60; pull each candidate's queries.
+2. Rewrite for the current year around the real queries; verify any new facts or mark `[NEEDS FACT]`. Keep the existing route/slug so URLs and rankings do not break.
+3. Do not touch the live post. Save the rewrite as a file, show the user old vs new title, keywords with GSC numbers, key changes and the new cover, and apply with `update_document` only after he says ok.
 
 ## How to promote without sounding like an ad
 
