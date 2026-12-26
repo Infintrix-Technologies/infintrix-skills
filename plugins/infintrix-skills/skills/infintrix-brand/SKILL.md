@@ -106,11 +106,17 @@ Light by default: white, Ink text, one Infintrix Blue primary action per screen.
 
 ## Blog covers and social images
 Size 1200 x 630 (og:image). Use `templates/blog-cover.html`; the blog writer fills it with `scripts/render_cover.py`.
-- Deep Navy background with one slash cut: a Blue #164A91 band and a thin Sky #3C80C2 band at 50 degrees on the right.
-- Reversed logo (brackets #5C9AD6, white slash, white to #8FBDEB wordmark) bottom-left, with clear space.
-- Eyebrow in Geist Mono blue-300 as a path (`/erpnext-cost`), headline Geist 600 white in sentence case, one-sentence subtitle in Geist blue-100.
-- Optional key figure (Geist 600, white) sitting on the Blue band with a short mono label. Only a real number from the article.
-- No photos behind text, no gradient backgrounds, no extra shapes, no emoji.
+- **Light ground, always** (white to Mist). Dark covers are wrong unless dark is asked for in that request. `templates/blog-cover.html` is now light.
+- One slash cut at 50 degrees: Blue #164A91 band plus thin Sky #3C80C2 band on the right.
+- Full-colour logo from `reference/logo-master.svg` (embedded as a data URI) bottom-left. Never a hand-drawn "i" box or text stand-in for the logo; these are always wrong.
+- Eyebrow in Geist Mono blue-600 as a path (`/erpnext-cost`), headline Geist 600 Deep Navy in sentence case, one-sentence subtitle in slate.
+- Optional key figure on the Blue band with a mono label. Only a real number from the article.
+- **Topic photo:** the cover should to show the subject (rice field, rice mill, warehouse...). Use `templates/blog-cover-photo.html` (render_cover.py `--photo FILE --credit TEXT`): the photo fills the area right of the slash, bands sit on its edge, credit chip bottom-right. Text stays on the light side. No gradient backgrounds, no emoji.
+- **Two-photo collage (no slash):** `templates/blog-cover-photos.html` (`--photo` + `--photo2`): light ground, text and logo left, two rounded photos right (large top, short wide bottom). The slash device is optional here.
+- Photos must be licensed (see infintrix-blog-writer, "Topic photo") and credited.
+
+## Website Offer images (16:9 featured images)
+Recipe in `references/website-offer-images.md`: follow the reference image style (soft blue ground, white rounded icon cards, dashed arrows, hero visual, bottom step flow), real logo and official partner wordmarks only, Geist, Infintrix Blue.
 
 ## Checks before delivering
 Logo from the SVG above and never mirrored, clear space of one stroke width, reversed version on dark, Sky Blue never for small text, gradient used at most once per view, one slash device per layout at 50 degrees, Geist for headlines and text at weights up to 600, Geist Mono for eyebrows and figures, copy plain and specific.
