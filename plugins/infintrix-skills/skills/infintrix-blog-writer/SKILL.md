@@ -91,6 +91,8 @@ If Chrome aborts when run as root inside a container, launch it with `--no-sandb
 - `python3 scripts/erp_blog.py publish posts/<slug>.md --dry-run` previews the payload.
 - `python3 scripts/erp_blog.py publish posts/<slug>.md` creates (or updates, matched by slug or title) the post as a **draft** (`published = 0`). Give the user the Desk link it prints.
 - Add `--live` (sets `published = 1` and `published_on`) only after the user explicitly says to publish this post. Publishing makes it public.
+- **Standing auto-publish.** If the user has given a standing directive to publish without review (e.g. a daily job), publish live directly, but hold the higher bar that replaces the review: no `[NEEDS FACT]` left in the body (rewrite the sentence instead), every link live-checked, unsourced claims removed, a CTA that says what the reader gets. Then verify the live URL (not just the save response) and tell the user what went live.
+- **Refreshes: clear the old HTML.** When rewriting a Markdown post, also set the legacy `content` field to an empty string. The site still ships it in the page data, so stale or unsourced claims in it stay in the page source even after `content_md` changes.
 - Everything after the `<!-- editor-notes -->` marker is stripped and never published. The leading H1 is dropped because Frappe renders the title itself.
 
 ## Year stamps in titles and slugs
@@ -104,6 +106,11 @@ Many published posts carry stale years in the title/slug ("... in 2025") and hav
 1. Pull Search Console page data (last 90 days) and rank `/blog/` pages by impressions with weak CTR or position 8-60; pull each candidate's queries.
 2. Rewrite for the current year around the real queries; verify any new facts or mark `[NEEDS FACT]`. Keep the existing route/slug so URLs and rankings do not break.
 3. Do not touch the live post. Save the rewrite as a file, show the user old vs new title, keywords with GSC numbers, key changes and the new cover, and apply with `update_document` only after he says ok.
+4. **GSC triage before rewriting.** A cluster of "best X platform/service/tool" queries at position ~3 with zero clicks is likely automated impressions: do not judge the refresh by them; target the real queries at position 20-50. Strip invented stats, case studies and per-vendor claims from the old text; keep vendor descriptions generic ("confirm with the vendor") and quote prices only from `pricing.ts`.
+5. **Apply via the ERP MCP** (no API key needed): upload the cover with `scp` to the ERP `public/files/` dir and `curl` it for 200, then `update_document` on the Blog Post (doc name usually still has the old year; the route stays year-free) with `content_md`, `title`, `meta_title`, `meta_description`, `custom_keywords`, `custom_featured_image`, `meta_image`, `blogger` and a full replacement `custom_meta` list (title, description, robots, og:*, twitter:*, article:modified_time; ~25 rows). The `meta_description` field cuts at 140 chars: keep the full text in the `custom_meta` description row. Old HTML in `content` can stay; the site renders `content_md` when `content_type` is Markdown.
+6. **Verify on the live page, not the save response.** The site caches for up to ~10 minutes and `curl` returns the old page until then: poll `og:title`, `og:image`, `twitter:card`, the stale-claim strings gone and the new price/table present, with a 40-60 s sleep between tries. An old `&amp;amp;` in a title means the old record is still being served.
+7. Log the apply in `marketing/blog/log.md` and `refresh-tracking.md` (baseline numbers are the pre-change ones).
+8. **Comparison posts:** one short side-by-side table (best suited to, licensing model, customization), no prices; do NOT write a section per competitor. Each competitor gets its own article, kept in `marketing/blog/article-backlog.md`.
 
 ## How to promote without sounding like an ad
 
